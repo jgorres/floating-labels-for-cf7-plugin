@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-02T18:31:17+00:00\n"
+"POT-Creation-Date: 2026-11-27T07:14:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: floating-labels-for-cf7\n"
@@ -53,7 +53,7 @@ msgid "Plugin activation stopped"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:160
-#: includes/class-jgor-flcf7-form-panel.php:179
+#: includes/class-jgor-flcf7-form-panel.php:165
 msgid "Floating Labels"
 msgstr ""
 
@@ -177,7 +177,7 @@ msgid "Text before the field"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:395
-#: includes/class-jgor-flcf7-form-panel.php:240
+#: includes/class-jgor-flcf7-form-panel.php:226
 msgid "Field types"
 msgstr ""
 
@@ -192,14 +192,14 @@ msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:399
 #: includes/class-jgor-flcf7-admin.php:708
-#: includes/class-jgor-flcf7-form-panel.php:204
+#: includes/class-jgor-flcf7-form-panel.php:190
 #: assets/js/block-editor.js:215
 msgid "Variant"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:400
 #: includes/class-jgor-flcf7-admin.php:736
-#: includes/class-jgor-flcf7-form-panel.php:214
+#: includes/class-jgor-flcf7-form-panel.php:200
 #: assets/js/block-editor.js:225
 msgid "Focus effect"
 msgstr ""
@@ -373,7 +373,7 @@ msgid "Untick every type to switch floating labels off without losing the other 
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:711
-#: includes/class-jgor-flcf7-form-panel.php:206
+#: includes/class-jgor-flcf7-form-panel.php:192
 #: assets/js/block-editor.js:218
 msgid "Outlined"
 msgstr ""
@@ -383,7 +383,7 @@ msgid "Border all round; the label floats onto the border line."
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:715
-#: includes/class-jgor-flcf7-form-panel.php:207
+#: includes/class-jgor-flcf7-form-panel.php:193
 #: assets/js/block-editor.js:219
 msgid "Filled"
 msgstr ""
@@ -393,7 +393,7 @@ msgid "Tinted box with a bottom line; the label floats inside the box."
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:719
-#: includes/class-jgor-flcf7-form-panel.php:208
+#: includes/class-jgor-flcf7-form-panel.php:194
 #: assets/js/block-editor.js:220
 msgid "Minimal"
 msgstr ""
@@ -403,7 +403,7 @@ msgid "No colours, borders or backgrounds; your theme styles the field, the labe
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:739
-#: includes/class-jgor-flcf7-form-panel.php:216
+#: includes/class-jgor-flcf7-form-panel.php:202
 #: assets/js/block-editor.js:228
 msgid "None"
 msgstr ""
@@ -413,7 +413,7 @@ msgid "The border changes colour only."
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:743
-#: includes/class-jgor-flcf7-form-panel.php:217
+#: includes/class-jgor-flcf7-form-panel.php:203
 #: assets/js/block-editor.js:229
 msgid "Glow"
 msgstr ""
@@ -423,7 +423,7 @@ msgid "A soft glow around the focused field."
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:747
-#: includes/class-jgor-flcf7-form-panel.php:218
+#: includes/class-jgor-flcf7-form-panel.php:204
 #: assets/js/block-editor.js:230
 msgid "Pulsing glow"
 msgstr ""
@@ -433,7 +433,7 @@ msgid "The glow swells and fades while the field has focus."
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:751
-#: includes/class-jgor-flcf7-form-panel.php:219
+#: includes/class-jgor-flcf7-form-panel.php:205
 #: assets/js/block-editor.js:231
 msgid "Running light"
 msgstr ""
@@ -587,66 +587,66 @@ msgid "Select"
 msgstr ""
 
 #. translators: %d: number of floating-label settings set for this form
-#: includes/class-jgor-flcf7-form-panel.php:153
+#: includes/class-jgor-flcf7-form-panel.php:139
 #, php-format
 msgid "Floating labels (%d)"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:154
-#: includes/class-jgor-flcf7-form-panel.php:175
-#: includes/class-jgor-flcf7-form-panel.php:193
+#: includes/class-jgor-flcf7-form-panel.php:140
+#: includes/class-jgor-flcf7-form-panel.php:161
+#: includes/class-jgor-flcf7-form-panel.php:179
 #: assets/js/block-editor.js:196
-#: assets/js/block-editor.js:912
+#: assets/js/block-editor.js:970
 msgid "Floating labels"
 msgstr ""
 
 #. translators: %s: link "Floating Labels" to the settings screen
-#: includes/class-jgor-flcf7-form-panel.php:183
+#: includes/class-jgor-flcf7-form-panel.php:169
 #, php-format
 msgid "These choices apply to this form only and override the defaults of Contact > %s. They are saved as lines in the tab \"Additional Settings\", where you can edit them as well; a placement in the block editor overrides them in turn."
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:195
-#: includes/class-jgor-flcf7-form-panel.php:228
+#: includes/class-jgor-flcf7-form-panel.php:181
+#: includes/class-jgor-flcf7-form-panel.php:214
 #: assets/js/block-editor.js:200
 msgid "Off"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:196
+#: includes/class-jgor-flcf7-form-panel.php:182
 msgid "Placeholder only"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:197
+#: includes/class-jgor-flcf7-form-panel.php:183
 msgid "Label only"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:198
+#: includes/class-jgor-flcf7-form-panel.php:184
 #: assets/js/block-editor.js:210
 msgid "Text before the field only"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:225
+#: includes/class-jgor-flcf7-form-panel.php:211
 msgid "Marker for required fields"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:227
+#: includes/class-jgor-flcf7-form-panel.php:213
 #: assets/js/block-editor.js:199
 msgid "On"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:236
+#: includes/class-jgor-flcf7-form-panel.php:222
 msgid "Limit the field types for this form"
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:250
+#: includes/class-jgor-flcf7-form-panel.php:236
 msgid "Without the limit, the field types ticked on the settings screen apply. The lines this tab writes: jgor_floating_labels, jgor_floating_labels_style, jgor_floating_labels_effect, jgor_floating_labels_marker, jgor_floating_labels_types."
 msgstr ""
 
-#: includes/class-jgor-flcf7-form-panel.php:351
+#: includes/class-jgor-flcf7-form-panel.php:337
 msgid "Default (settings page)"
 msgstr ""
 
-#: includes/class-jgor-flcf7-markup.php:261
+#: includes/class-jgor-flcf7-markup.php:276
 msgid "Please check the highlighted fields"
 msgstr ""
 
@@ -882,41 +882,45 @@ msgstr ""
 msgid "Asterisk off"
 msgstr ""
 
-#: assets/js/block-editor.js:479
+#: assets/js/block-editor.js:520
 msgctxt "colour palette group"
 msgid "Theme"
 msgstr ""
 
-#: assets/js/block-editor.js:483
+#: assets/js/block-editor.js:524
 msgctxt "colour palette group"
 msgid "Default"
 msgstr ""
 
-#: assets/js/block-editor.js:487
+#: assets/js/block-editor.js:528
 msgctxt "colour palette group"
 msgid "Custom"
 msgstr ""
 
-#: assets/js/block-editor.js:637
+#: assets/js/block-editor.js:689
 msgid "\"Default\" keeps the settings of the site and of the form. The choices are stored as classes in the \"Class\" field of the panel \"Form attributes\"."
 msgstr ""
 
-#: assets/js/block-editor.js:649
+#: assets/js/block-editor.js:701
 msgid "Empty keeps the values of the settings screen. The values are stored with the block and apply to this placement only."
 msgstr ""
 
-#: assets/js/block-editor.js:668
+#: assets/js/block-editor.js:720
 msgid "\"Default\" keeps the settings of the site and of the form. The choices are stored in the html_class attribute of the shortcode."
 msgstr ""
 
-#: assets/js/block-editor.js:675
+#: assets/js/block-editor.js:727
 msgid "Empty keeps the values of the settings screen. The values are stored in the jgor_flcf7_design attribute of the shortcode and apply to this placement only."
 msgstr ""
 
-#: assets/js/block-editor.js:905
+#: assets/js/block-editor.js:880
+msgid "This value does not have the expected format and is ignored."
+msgstr ""
+
+#: assets/js/block-editor.js:963
 msgid "Modify the floating label settings in your Contact Form 7 forms."
 msgstr ""
 
-#: assets/js/block-editor.js:909
+#: assets/js/block-editor.js:967
 msgid "Reset this placement"
 msgstr ""

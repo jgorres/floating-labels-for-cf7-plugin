@@ -115,7 +115,7 @@ Contact Form 7 is a trademark of Rock Lobster, Inc. This plugin is an independen
 
 = Is there a sample page to try the options? =
 
-Yes. After the activation a notice offers to create it; later, open Contact > Floating Labels and use the box "Sample page" at the top. It creates a private page "Testpage Floating Labels for CF7" (only logged-in users who may read private pages see it) with the default form of Contact Form 7, a placeholder form, an old template, the variants and focus effects, a mixed form that shows the limits, date and select fields, a form switched off, and two placements with settings of their own. The forms are named "FL Test ... - may be deleted" and send no mail. The same box removes the page and the forms again; uninstalling the plugin removes them too.
+Yes. After the activation a notice offers to create it; later, open Contact > Floating Labels and use the box "Sample page" at the top. It creates a private page "Testpage Floating Labels for CF7" (only logged-in users who may read private pages see it) with the default form of Contact Form 7, a placeholder form, an old template, the variants and focus effects, a mixed form that shows the limits, date and select fields, a form switched off, and two placements with settings of their own. The forms are named "FL Test ... - may be deleted" and send no mail. The same box removes the page and the forms again; uninstalling the plugin removes them too. Both delete them permanently, without the trash, so keep a copy of a sample form you changed and want to keep, under a title of its own.
 
 = A field does not get a floating label. Why? =
 

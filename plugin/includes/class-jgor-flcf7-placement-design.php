@@ -167,7 +167,8 @@ final class JGOR_FLCF7_Placement_Design {
 		// The first div.wpcf7 is the wrapper Contact Form 7 prints; the tag
 		// processor finds it whatever the order or quoting of its attributes,
 		// escapes the attribute value itself and puts the new attribute right
-		// after the tag name.
+		// after the tag name. A style attribute another plugin or the theme
+		// put on the wrapper is kept: the design values follow it.
 		$processor = new WP_HTML_Tag_Processor( $output );
 		if ( $processor->next_tag(
 			array(
@@ -175,7 +176,11 @@ final class JGOR_FLCF7_Placement_Design {
 				'class_name' => 'wpcf7',
 			)
 		) ) {
-			$processor->set_attribute( 'style', self::style( $design ) );
+			$existing = $processor->get_attribute( 'style' );
+			$existing = is_string( $existing ) ? rtrim( trim( $existing ), ';' ) : '';
+			$style    = self::style( $design );
+
+			$processor->set_attribute( 'style', '' === $existing ? $style : $existing . '; ' . $style );
 
 			return $processor->get_updated_html();
 		}

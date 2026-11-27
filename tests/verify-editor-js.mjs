@@ -397,6 +397,23 @@ check( 'shortcode block: reset -> design attribute removed, foreign class kept',
 findAll( shortcodeBodies[ 2 ], 'Button' )[ 0 ].props.onClick();
 check( 'shortcode block: reset sizes -> attribute removed when nothing is left', savedText.text === '[contact-form-7 id="5" html_class="a"]' );
 
+// Format check of typed design values (the server ignores what fails here).
+check( 'isValidDesignValue: empty means unset and is valid', api.isValidDesignValue( 'length', '' ) && api.isValidDesignValue( 'time', '  ' ) );
+check( 'isValidDesignValue: lengths with px, em, rem, % and a plain 0', [ '12px', '0.9em', '.5rem', '100%', '0', ' 1.2EM ' ].every( ( value ) => api.isValidDesignValue( 'length', value ) ) );
+check( 'isValidDesignValue: lengths without or with an unknown unit fail', [ '12', '1.', 'em', '12pt', '1 em', '-1px', 'calc(1px)' ].every( ( value ) => ! api.isValidDesignValue( 'length', value ) ) );
+check( 'isValidDesignValue: numbers from 0.5 to 1', [ '0.5', '0.75', '1', '.8' ].every( ( value ) => api.isValidDesignValue( 'number', value ) ) && [ '0.49', '1.01', '2', 'abc', '0.8em' ].every( ( value ) => ! api.isValidDesignValue( 'number', value ) ) );
+check( 'isValidDesignValue: times with s or ms', [ '0.15s', '150ms', '.2s' ].every( ( value ) => api.isValidDesignValue( 'time', value ) ) && [ '150', '1m', 's', '0.2 s' ].every( ( value ) => ! api.isValidDesignValue( 'time', value ) ) );
+check( 'isValidDesignValue: colours as the palette hands them over', api.isValidDesignValue( 'color', '#ABC' ) && api.isValidDesignValue( 'color', '#a1b2c3' ) && ! api.isValidDesignValue( 'color', 'red' ) && ! api.isValidDesignValue( 'color', '#abcd' ) );
+check( 'isValidDesignValue: anything but a string fails', ! api.isValidDesignValue( 'length', undefined ) && ! api.isValidDesignValue( 'length', 12 ) );
+
+// The note below a control whose value the server would ignore.
+const noteTree = filters[ 0 ].callback( BlockEdit )( { name: api.BLOCK_NAME, attributes: { id: 1, jgorFlcf7Design: { 'font-size': '12', 'padding-x': '2em' } }, setAttributes: noop } );
+const noteControls = findAll( find( noteTree, 'InspectorControls' ), 'TextControl' );
+const noteInvalid = noteControls.find( ( control ) => control.props.value === '12' );
+const noteValid = noteControls.find( ( control ) => control.props.value === '2em' );
+check( 'design control: a value without unit carries the note', !! noteInvalid && typeof noteInvalid.props.help === 'string' && noteInvalid.props.help !== '' );
+check( 'design control: a valid value and an empty control carry no note', !! noteValid && noteValid.props.help === undefined && noteControls.filter( ( control ) => control.props.value === '' ).every( ( control ) => control.props.help === undefined ) );
+
 // Without the server data: only the first panel.
 delete globalThis.jgorFlcf7EditorData;
 vm.runInThisContext( source, { filename: file } );

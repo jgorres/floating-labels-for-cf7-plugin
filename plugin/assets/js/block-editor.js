@@ -462,6 +462,45 @@
 	}
 
 	/**
+	 * Whether a typed design value has the format the server accepts for its
+	 * type (JGOR_FLCF7_Settings::sanitize_design_value()): a length is a
+	 * number with px, em, rem or %, or a plain 0; a number lies between 0.5
+	 * and 1; a time is a number with s or ms. Colours come from the palette
+	 * and pass colorValue(). An empty value is valid: it means "unset".
+	 *
+	 * The server ignores a value that fails here, so the control says so
+	 * instead of leaving a value in place that has no effect.
+	 *
+	 * @param {string} type  Type of the property (color, length, number, time).
+	 * @param {*}      value Typed value.
+	 * @return {boolean} True for an empty or a well-formed value.
+	 */
+	function isValidDesignValue( type, value ) {
+		if ( typeof value !== 'string' ) {
+			return false;
+		}
+
+		value = value.trim().toLowerCase();
+		if ( value === '' ) {
+			return true;
+		}
+
+		if ( type === 'color' ) {
+			return colorValue( value ) !== '';
+		}
+
+		if ( type === 'length' ) {
+			return /^(?:0|(?:\d+(?:\.\d+)?|\.\d+)(?:px|em|rem|%))$/.test( value );
+		}
+
+		if ( type === 'number' ) {
+			return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test( value ) && Number( value ) >= 0.5 && Number( value ) <= 1;
+		}
+
+		return /^(?:\d+(?:\.\d+)?|\.\d+)(?:s|ms)$/.test( value );
+	}
+
+	/**
 	 * Builds the palette groups of the colour picker from the editor
 	 * settings: the colours of the theme, the default colours of WordPress
 	 * (unless the theme hides them) and the colours the user added, each as
@@ -797,7 +836,9 @@
 	 * Colours get the ColorControl row; the scale (type "number") a number
 	 * input within the range the server accepts; every other value is typed
 	 * with its unit into a text control that shows the value of the settings
-	 * screen as placeholder.
+	 * screen as placeholder. A typed value the server would ignore gets a
+	 * note below the control (isValidDesignValue()); it is stored all the
+	 * same, so typing is never interrupted.
 	 *
 	 * @param {Object}   property Entry of DESIGN.
 	 * @param {string}   value    Current value, '' when unset.
@@ -833,6 +874,10 @@
 			controlProps.min = 0.5;
 			controlProps.max = 1;
 			controlProps.step = 0.01;
+		}
+
+		if ( ! isValidDesignValue( property.type, value ) ) {
+			controlProps.help = __( 'This value does not have the expected format and is ignored.', 'floating-labels-for-cf7' );
 		}
 
 		return el( wp.components.TextControl, controlProps );
@@ -969,6 +1014,7 @@
 		parseDesign: parseDesign,
 		serializeDesign: serializeDesign,
 		colorValue: colorValue,
+		isValidDesignValue: isValidDesignValue,
 		paletteGroups: paletteGroups,
 		shortcodeHtmlClass: shortcodeHtmlClass,
 		withShortcodeHtmlClass: withShortcodeHtmlClass,

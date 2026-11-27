@@ -1,6 +1,6 @@
 # Floating Labels for CF7 – Konzept und Aufbau
 
-Version: 2.43 · Stand: 27.11.2026 · Plugin-Version: 1.0.0 (am 02.11.2026 bei WordPress.org eingereicht; warten auf das Review-Team, danach SVN und GlotPress; Stand im Repo seit Schritt 26 neuer als das eingereichte ZIP)
+Version: 2.44 · Stand: 27.11.2026 · Plugin-Version: 1.0.0 (am 02.11.2026 bei WordPress.org eingereicht; warten auf das Review-Team, danach SVN und GlotPress; Stand im Repo seit Schritt 26 neuer als das eingereichte ZIP)
 
 ## 1. Zweck
 
@@ -87,7 +87,7 @@ floating-labels-for-cf7/
 │   └── languages/floating-labels-for-cf7.pot  Übersetzungsvorlage (wp i18n make-pot plugin … --slug=floating-labels-for-cf7)
 ├── tests/
 │   ├── create-test-forms.php         Testformulare und Seite „Contact“ anlegen (wp eval-file)
-│   ├── verify-markup.php             146 PASS/FAIL-Prüfungen für Modul 2 und das Design je Platzierung (wp eval-file)
+│   ├── verify-markup.php             148 PASS/FAIL-Prüfungen für Modul 2 und das Design je Platzierung (wp eval-file)
 │   ├── verify-admin.php              54 PASS/FAIL-Prüfungen für Modul 4 (wp eval-file)
 │   ├── verify-design.php             29 PASS/FAIL-Prüfungen für die Design-Einstellungen (wp eval-file)
 │   ├── verify-samples.php            37 PASS/FAIL-Prüfungen für die Beispielseite (wp eval-file)
@@ -95,7 +95,7 @@ floating-labels-for-cf7/
 │   ├── verify-form-panel.php         PASS/FAIL-Prüfungen für Modul 7, Tab im CF7-Editor (wp eval-file; Schritt 16)
 │   ├── verify-browser.js             Browser-Matrix: 67 Prüfungen je Browser in Chromium, Edge, Firefox (bodhran) und Edge, Chrome, Firefox (Windows-VM) über die Toolchain-Stufe 10 (Node; Schritt 19)
 │   ├── browser-results/              Ergebnisse der Browser-Matrix: Screenshots, werte.json, index.html je Lauf (nicht versioniert)
-│   └── verify-editor-js.mjs          104 PASS/FAIL-Prüfungen für das Editor-Script (node)
+│   └── verify-editor-js.mjs          113 PASS/FAIL-Prüfungen für das Editor-Script (node)
 ├── docs/
 │   ├── konzept.md                    dieses Dokument
 │   ├── assets-erzeugen.py            Icon (SVG und APNG) und Banner (APNG), Pillow
@@ -1279,6 +1279,14 @@ global.
   Ersetzungsfunktionen statt über eine Ersetzungs-Zeichenkette (dort liest
   `String.replace()` `$&`, `` $` `` und `$1` als Muster und kopierte Teile
   des Shortcodes in den Wert) und entfernt `"` aus dem Wert.
+- Formatprüfung im Editor (seit 2.44): `isValidDesignValue()` prüft einen
+  getippten Wert mit denselben Mustern wie der Server
+  (`sanitize_design_value()`: Länge mit `px`, `em`, `rem`, `%` oder `0`,
+  Zahl von 0,5 bis 1, Zeit mit `s` oder `ms`). Ein Wert, den der Server
+  verwerfen würde, bekommt unter dem Feld den Hinweis „This value does not
+  have the expected format and is ignored.“ (`help` des `TextControl`).
+  Gespeichert wird er trotzdem, damit das Tippen nicht unterbrochen wird
+  (`1` → `1.` → `1.2` → `1.2em`).
 - Reset je Panel (seit 2.13, Schritt 11): am Ende jedes Design-Panels ein
   `Button` „Reset colours“ / „Reset sizes“ / „Reset animation“ / „Reset
   focus effect“ (`variant: 'secondary'`, 2.24), der nur die Properties dieser
@@ -1336,7 +1344,7 @@ Dateien.
   Prüfungen niedriger Schwere. Stand 30.10.2026: 18 Dateien, 82 KB (mit Modul 5,
   Design-Einstellungen, Design je Platzierung, `admin.css`, `editor.css`,
   Fokus-Effekten, Text-Modus, Reset-Buttons, Beispielseite, bedingtem
-  Laden, Feldtypen date/select und Modul 7; `.pot` 209 Texte, per
+  Laden, Feldtypen date/select und Modul 7; `.pot` 209 Texte (seit 2.44: 210), per
   `--slug` mit korrektem Support-Link), ohne Befund; am 22.10.2026 ebenso
   ohne Befund auf dem Symlink-Ordner der Testsite und auf der
   Hostsharing-Site.
@@ -1373,8 +1381,9 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
 ```
 
 - `tests/verify-markup.php` rendert die Formulare per `form_html()` und
-  prüft 146 Punkte (Exit-Code ungleich 0 bei Fehlern; 18 davon seit 2.43
-  zum Schutz von `script`, `style`, `svg` und `math`, siehe 7.6): Formular (h) mit
+  prüft 148 Punkte (Exit-Code ungleich 0 bei Fehlern; 18 davon seit 2.43
+  zum Schutz von `script`, `style`, `svg` und `math`, siehe 7.6, zwei seit
+  2.44 zum vorhandenen `style`-Attribut am Wrapper): Formular (h) mit
   Datum und Selects (7.8: Wrap-Klassen, geleerte Leeroption, Label aus
   `first_as_label`, `multiple` und label-loses `include_blank` unberührt,
   Typen- und Modus-Steuerung), Sicherheitsnetz von
@@ -1471,8 +1480,9 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
   Text-Domain an jedem `__()`
   und `_x()`) und kein
   Enqueue ohne registrierten Block (Registry wird wiederhergestellt).
-- `tests/verify-editor-js.mjs` prüft das Editor-Script unter Node (104
-  Punkte, 5 davon seit 2.43 zu `$` und `"` in Attributwerten): die `wp.*`-Pakete sind Stubs, `createElement` liefert einfache
+- `tests/verify-editor-js.mjs` prüft das Editor-Script unter Node (113
+  Punkte, 5 davon seit 2.43 zu `$` und `"` in Attributwerten, 9 seit 2.44
+  zur Formatprüfung der Design-Werte): die `wp.*`-Pakete sind Stubs, `createElement` liefert einfache
   Objekte (Funktionskomponenten wie die Farbzeile werden beim Suchen im
   Baum aufgerufen), `useSettings` liefert eine kleine Palette, die
   Server-Daten sind mit den 22 Properties gestubbt; geprüft
@@ -2013,9 +2023,17 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
       Modi und alle Prüfscripte (146/65/40/28/41/30, Editor-JS 104) ohne
       Befund.
     - Offen: ZIP neu bauen, Hostsharing nachziehen, neues ZIP beim
-      Review-Team hochladen; die übrigen Hinweise des Berichts (vorhandenes
-      `style`-Attribut am Wrapper, Formatprüfung der Design-Felder im
-      Editor).
+      Review-Team hochladen.
+27. Übrige Hinweise aus Audit und Script-Kontrolle (27.11.2026):
+    - Modul 5, Server: Ein `style`-Attribut, das schon am Wrapper
+      `div.wpcf7` steht, bleibt erhalten; die Design-Werte der Platzierung
+      werden angehängt (`filter_shortcode_output()`, vorher ersetzt).
+    - Modul 5, Editor: Formatprüfung der Design-Felder mit Hinweis unter dem
+      Feld (`isValidDesignValue()`, 10.1); ein neuer Text, `.pot` 210.
+    - readme: Die Beispielseite und ihre Formulare werden beim Entfernen und
+      beim Deinstallieren endgültig gelöscht, ohne Papierkorb (FAQ).
+    - PHPCS, PHPStan, Plugin Check in beiden Modi und alle Prüfscripte
+      (148/65/40/28/41/30, Editor-JS 113) ohne Befund.
 
 ## 15. Offen
 
@@ -2115,3 +2133,4 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
 | 2.41 | 02.11.2026 | Schritt 24: GitHub-Repo öffentlich, Ruleset „main schützen“ angelegt und geprüft |
 | 2.42 | 02.11.2026 | Schritt 25: bei WordPress.org eingereicht; Kopfzeile |
 | 2.43 | 27.11.2026 | Schritt 26: Befunde aus Code-Audit behoben: `script`, `style`, `svg` und `math` bleiben aus dem DOMDocument-Durchlauf heraus (7.6, `protect()`/`restore()`), `$` und `"` in Attributwerten des Shortcode-Blocks (10.1); Prüfzähler 146 und 104 (§3, §13); Kopfzeile |
+| 2.44 | 27.11.2026 | Schritt 27: vorhandenes `style`-Attribut am Wrapper bleibt erhalten, Formatprüfung der Design-Felder im Editor (`isValidDesignValue()`, 10.1), readme-FAQ zum endgültigen Löschen der Beispielseite; `.pot` 210, Prüfzähler 148 und 113 (§3, §13) |

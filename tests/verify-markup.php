@@ -463,6 +463,32 @@ jgor_flcf7_check( 'placement design: valid values as custom properties on div.wp
 jgor_flcf7_check( 'placement design: form still rebuilt', 4 === preg_match_all( '#class="jgor-flcf7-label"#', $jgor_flcf7_pd ) && 1 === preg_match_all( '# style="#', $jgor_flcf7_pd ) );
 $jgor_flcf7_pd = do_shortcode( '[contact-form-7 id="' . $jgor_flcf7_id_c . '" jgor_flcf7_design="radius:round"]' );
 jgor_flcf7_check( 'placement design: only invalid values -> no style attribute', ! str_contains( $jgor_flcf7_pd, ' style="' ) && str_contains( $jgor_flcf7_pd, '<div class="wpcf7 no-js" id="' ) );
+// A style attribute already on the wrapper is kept; the design values follow it.
+$jgor_flcf7_pd_style = static function ( $output, $tag ) {
+	if ( 'contact-form-7' !== $tag || ! is_string( $output ) ) {
+		return $output;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $output );
+	if ( $processor->next_tag(
+		array(
+			'tag_name'   => 'DIV',
+			'class_name' => 'wpcf7',
+		)
+	) ) {
+		$processor->set_attribute( 'style', 'margin-top: 2em;' );
+
+		return $processor->get_updated_html();
+	}
+
+	return $output;
+};
+add_filter( 'do_shortcode_tag', $jgor_flcf7_pd_style, 5, 2 );
+$jgor_flcf7_pd = do_shortcode( '[contact-form-7 id="' . $jgor_flcf7_id_c . '" jgor_flcf7_design="label-color:#abcdef"]' );
+jgor_flcf7_check( 'placement design: an existing style attribute is kept, the design values follow it', str_contains( $jgor_flcf7_pd, ' style="margin-top: 2em; --jgor-flcf7-label-color: #abcdef;"' ) && 1 === preg_match_all( '# style="#', $jgor_flcf7_pd ), (string) preg_match( '# style="[^"]*"#', $jgor_flcf7_pd, $jgor_flcf7_pd_found ) . ' ' . ( $jgor_flcf7_pd_found[0] ?? '' ) );
+$jgor_flcf7_pd = do_shortcode( '[contact-form-7 id="' . $jgor_flcf7_id_c . '"]' );
+jgor_flcf7_check( 'placement design: an existing style attribute stays untouched without design values', str_contains( $jgor_flcf7_pd, ' style="margin-top: 2em;"' ) );
+remove_filter( 'do_shortcode_tag', $jgor_flcf7_pd_style, 5 );
 $jgor_flcf7_pd = do_shortcode( '[contact-form-7 id="' . $jgor_flcf7_id_c . '"]' );
 jgor_flcf7_check( 'placement design: without the attribute -> no style attribute', ! str_contains( $jgor_flcf7_pd, ' style="' ) );
 
