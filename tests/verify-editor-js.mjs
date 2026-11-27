@@ -231,6 +231,11 @@ check( 'withShortcodeHtmlClass: replaces in place with double quotes', api.withS
 check( 'withShortcodeHtmlClass: empty value removes the attribute', api.withShortcodeHtmlClass( '[contact-form-7 id="1" html_class="a" title="t"]', '' ) === '[contact-form-7 id="1" title="t"]' );
 check( 'withShortcodeHtmlClass: empty value without attribute -> unchanged', api.withShortcodeHtmlClass( sc, '' ) === sc );
 check( 'withShortcodeHtmlClass: self-closing shortcode', api.withShortcodeHtmlClass( '[contact-form-7 id="1" /]', 'a' ) === '[contact-form-7 id="1" html_class="a"/]' );
+check( 'withShortcodeHtmlClass: "$&" in the value is written literally', api.withShortcodeHtmlClass( '[contact-form-7 id="1" html_class="old"]', 'a$&b' ) === '[contact-form-7 id="1" html_class="a$&b"]' );
+check( 'withShortcodeHtmlClass: "$1" in the value is written literally', api.withShortcodeHtmlClass( '[contact-form-7 id="1" html_class="old"]', 'price$1 big' ) === '[contact-form-7 id="1" html_class="price$1 big"]' );
+check( 'withShortcodeHtmlClass: "$`" in an appended value is written literally', api.withShortcodeHtmlClass( '[contact-form-7 id="1"]', 'a$`b' ) === '[contact-form-7 id="1" html_class="a$`b"]' );
+check( 'withShortcodeHtmlClass: double quotes are dropped from the value', api.withShortcodeHtmlClass( "[contact-form-7 id=\"1\" html_class='it \"quoted\"']", 'it "quoted" jgor-flcf7-on' ) === '[contact-form-7 id="1" html_class="it quoted jgor-flcf7-on"]' );
+check( 'withShortcodeDesign: dollar signs are removed from design values', api.withShortcodeDesign( '[contact-form-7 id="1"]', { 'font-size': '$`1em' } ) === '[contact-form-7 id="1" jgor_flcf7_design="font-size:`1em"]' && api.withShortcodeDesign( '[contact-form-7 id="1"]', { 'font-size': '$&' } ) === '[contact-form-7 id="1" jgor_flcf7_design="font-size:&"]' );
 check( 'withShortcodeHtmlClass: text without shortcode unchanged', api.withShortcodeHtmlClass( '[gallery]', 'a' ) === '[gallery]' && api.withShortcodeHtmlClass( undefined, 'a' ) === undefined );
 
 // Design helpers.

@@ -359,7 +359,9 @@
 	 * the order of the server list.
 	 *
 	 * Characters that would break a shortcode attribute (quotes, brackets,
-	 * semicolons) are removed; the server validates the values themselves.
+	 * semicolons) or that no design value uses and String.replace() reads as
+	 * a replacement pattern (dollar signs) are removed; the server validates
+	 * the values themselves.
 	 *
 	 * @param {*} design Object property => value.
 	 * @return {Object} Clean copy.
@@ -377,7 +379,7 @@
 				return;
 			}
 
-			value = value.replace( /["'[\];]/g, '' ).trim();
+			value = value.replace( /["'[\];$]/g, '' ).trim();
 			if ( value !== '' ) {
 				clean[ property.key ] = value;
 			}
@@ -539,6 +541,11 @@
 	 * value removes the attribute. Text without the shortcode comes back
 	 * unchanged.
 	 *
+	 * The attribute is written through replacer functions: in a replacement
+	 * string, a "$" in the value would be read as a pattern ("$&", "$1") and
+	 * copy parts of the shortcode into the attribute. Double quotes are
+	 * dropped from the value, because it is written inside double quotes.
+	 *
 	 * @param {*}      text    Text of a Shortcode block.
 	 * @param {string} name    Attribute name.
 	 * @param {RegExp} pattern Pattern from attributePattern() for that name.
@@ -552,12 +559,18 @@
 		}
 
 		var tag = shortcode[ 0 ];
+		var clean = typeof value === 'string' ? value.replace( /"/g, '' ) : '';
+		var attribute = clean === '' ? '' : ' ' + name + '="' + clean + '"';
 		var updated;
 
 		if ( pattern.test( tag ) ) {
-			updated = tag.replace( pattern, value === '' ? '' : ' ' + name + '="' + value + '"' );
-		} else if ( value !== '' ) {
-			updated = tag.replace( /\s*(\/?)\]$/, ' ' + name + '="' + value + '"$1]' );
+			updated = tag.replace( pattern, function () {
+				return attribute;
+			} );
+		} else if ( attribute !== '' ) {
+			updated = tag.replace( /\s*(\/?)\]$/, function ( match, slash ) {
+				return attribute + slash + ']';
+			} );
 		} else {
 			updated = tag;
 		}

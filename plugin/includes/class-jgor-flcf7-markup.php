@@ -125,6 +125,21 @@ final class JGOR_FLCF7_Markup {
 	private const ROOT_ID = 'jgor-flcf7-root';
 
 	/**
+	 * Tag name of the placeholder element that stands in for an element kept
+	 * out of the DOM round trip, see protect().
+	 */
+	private const KEEP_TAG = 'jgor-flcf7-keep';
+
+	/**
+	 * Elements kept out of the DOM round trip: the HTML 4 parser behind
+	 * DOMDocument cuts end tags out of script and style content and lowers
+	 * the case of SVG and MathML names (viewBox, linearGradient).
+	 *
+	 * @var string[]
+	 */
+	private const KEEP_ELEMENTS = array( 'script', 'style', 'svg', 'math' );
+
+	/**
 	 * Input types that never get a floating label, whatever the form-tag says.
 	 *
 	 * @var string[]
@@ -601,7 +616,16 @@ final class JGOR_FLCF7_Markup {
 	 * @phpstan-param array{placeholder: bool, label: bool, text: bool, types: string[], style: string, effect: string, marker: bool, submit_error: string} $config
 	 */
 	private function rebuild( string $html, WPCF7_ContactForm $form, array $fields, array $config ): ?string {
-		$loaded = $this->load( $html );
+		// Scripts, styles, SVG and MathML stay out of the round trip and come
+		// back byte for byte, see protect() and restore().
+		$protected = $this->protect( $html );
+		if ( null === $protected ) {
+			return null;
+		}
+
+		list( $markup, $kept ) = $protected;
+
+		$loaded = $this->load( $markup );
 		if ( null === $loaded ) {
 			return null;
 		}
@@ -716,7 +740,150 @@ final class JGOR_FLCF7_Markup {
 
 		$this->wrap_submit( $dom, $xpath, $root, $config['submit_error'] );
 
-		return $this->save( $dom, $root );
+		$saved = $this->save( $dom, $root );
+		if ( null === $saved ) {
+			return null;
+		}
+
+		return $this->restore( $saved, $kept );
+	}
+
+	/**
+	 * Takes the elements of KEEP_ELEMENTS out of the HTML before it is parsed.
+	 *
+	 * Each element is replaced, with its content, by an empty placeholder
+	 * element <jgor-flcf7-keep data-i="N">; restore() puts the original text
+	 * back after the round trip. The placeholder is an element the rebuild
+	 * does not know, so a label or a paragraph that holds one is left alone,
+	 * exactly as it was with the original element in place.
+	 *
+	 * HTML comments are passed over. An element without an end tag is left
+	 * in the HTML as it is. HTML that already carries the placeholder name
+	 * is not rebuilt at all.
+	 *
+	 * @param string $html Form HTML.
+	 * @return array{0: string, 1: string[]}|null HTML with placeholders and the texts taken out, or null when the form must stay as it is.
+	 */
+	private function protect( string $html ): ?array {
+		if ( false !== stripos( $html, self::KEEP_TAG ) ) {
+			return null;
+		}
+
+		$pattern = '/<!--.*?-->|<(' . implode( '|', self::KEEP_ELEMENTS ) . ')(?=[\s>\/])/is';
+		$length  = strlen( $html );
+		$kept    = array();
+		$out     = '';
+		$copied  = 0;
+		$search  = 0;
+
+		while ( $search < $length && 1 === preg_match( $pattern, $html, $match, PREG_OFFSET_CAPTURE, $search ) ) {
+			$start = (int) $match[0][1];
+			$next  = $start + strlen( $match[0][0] );
+
+			// A comment (no tag name captured): nothing inside it is an element.
+			if ( ! isset( $match[1] ) ) {
+				$search = $next;
+				continue;
+			}
+
+			$end = $this->element_end( $html, strtolower( $match[1][0] ), $start );
+			if ( null === $end ) {
+				$search = $next;
+				continue;
+			}
+
+			$out   .= substr( $html, $copied, $start - $copied ) . '<' . self::KEEP_TAG . ' data-i="' . count( $kept ) . '"></' . self::KEEP_TAG . '>';
+			$kept[] = substr( $html, $start, $end - $start );
+			$copied = $end;
+			$search = $end;
+		}
+
+		if ( empty( $kept ) ) {
+			return array( $html, array() );
+		}
+
+		return array( $out . substr( $html, $copied ), $kept );
+	}
+
+	/**
+	 * Finds the end of an element of KEEP_ELEMENTS.
+	 *
+	 * A script or style element ends at its first end tag, as in a browser.
+	 * An svg or math element may be nested in itself, so its start and end
+	 * tags are counted; a self-closing start tag opens nothing.
+	 *
+	 * @param string $html  Form HTML.
+	 * @param string $tag   Lower-cased tag name.
+	 * @param int    $start Offset of the start tag.
+	 * @return int|null Offset behind the end tag, or null when the element is not closed.
+	 */
+	private function element_end( string $html, string $tag, int $start ): ?int {
+		if ( 'script' === $tag || 'style' === $tag ) {
+			if ( 1 !== preg_match( '/<\/' . $tag . '(?=[\s>\/])[^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE, $start ) ) {
+				return null;
+			}
+
+			return (int) $match[0][1] + strlen( $match[0][0] );
+		}
+
+		$depth  = 0;
+		$offset = $start;
+
+		while ( 1 === preg_match( '/<(\/?)' . $tag . '(?=[\s>\/])[^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE, $offset ) ) {
+			$offset = (int) $match[0][1] + strlen( $match[0][0] );
+
+			if ( '/' === $match[1][0] ) {
+				--$depth;
+			} elseif ( ! str_ends_with( $match[0][0], '/>' ) ) {
+				++$depth;
+			}
+
+			if ( $depth <= 0 ) {
+				return $offset;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Puts the texts protect() took out back in place of their placeholders.
+	 *
+	 * Every placeholder has to come back exactly once. A missing or doubled
+	 * one means the round trip or the rebuild dropped or copied content the
+	 * plugin does not own; null then leaves the form as Contact Form 7
+	 * rendered it.
+	 *
+	 * @param string   $html Rebuilt HTML with placeholders.
+	 * @param string[] $kept Texts taken out by protect(), by placeholder number.
+	 * @return string|null HTML with the original elements, or null.
+	 */
+	private function restore( string $html, array $kept ): ?string {
+		if ( empty( $kept ) ) {
+			return $html;
+		}
+
+		$seen   = array();
+		$result = preg_replace_callback(
+			'/<' . self::KEEP_TAG . ' data-i="(\d+)"><\/' . self::KEEP_TAG . '>/',
+			static function ( array $found ) use ( $kept, &$seen ): string {
+				$index = (int) $found[1];
+				if ( ! isset( $kept[ $index ] ) ) {
+					return $found[0];
+				}
+
+				$seen[ $index ] = ( $seen[ $index ] ?? 0 ) + 1;
+
+				return $kept[ $index ];
+			},
+			$html
+		);
+
+		if ( ! is_string( $result ) || count( $seen ) !== count( $kept ) || array_sum( $seen ) !== count( $kept ) ) {
+			return null;
+		}
+
+		return $result;
 	}
 
 	/**

@@ -507,6 +507,119 @@ JGOR_FLCF7_Settings::instance()->reset_cache();
 jgor_flcf7_render( $jgor_flcf7_id_b );
 jgor_flcf7_check( 'safety net: nothing with load_css_forms_only off (stylesheet follows the Contact Form 7 policy)', ! wp_style_is( JGOR_FLCF7_Assets::HANDLE, 'enqueued' ) );
 
+// Scripts, styles, SVG and MathML stay out of the DOM round trip (concept
+// 7.6): the HTML 4 parser behind DOMDocument would cut end tags out of script
+// content and lower the case of SVG names. The templates are set in memory
+// only, nothing is saved.
+//
+// Contact Form 7 formats the template itself before the plugin sees it
+// (wpcf7_autop: paragraphs, and it rewrites some of these elements). With
+// its formatter on, the checks therefore compare with what Contact Form 7
+// prints while the plugin is off; with the formatter off (constant
+// WPCF7_AUTOP or filter wpcf7_autop_or_not), the template reaches the plugin
+// as written and has to come back byte for byte.
+$jgor_flcf7_keep_render = static function ( int $id, string $template, bool $enabled = true, bool $autop = true ): string {
+	$contact_form = WPCF7_ContactForm::get_instance( $id );
+	$contact_form->set_properties( array( 'form' => $template ) );
+
+	if ( ! $enabled ) {
+		add_filter( 'jgor_flcf7_enabled', '__return_false' );
+	}
+	if ( ! $autop ) {
+		add_filter( 'wpcf7_autop_or_not', '__return_false' );
+	}
+
+	$html = $contact_form->form_html();
+
+	remove_filter( 'jgor_flcf7_enabled', '__return_false' );
+	remove_filter( 'wpcf7_autop_or_not', '__return_false' );
+
+	return $html;
+};
+
+/**
+ * Returns the script, style, svg and math elements of a rendering, each from
+ * its start tag to its first end tag.
+ *
+ * @param string $html Rendered form.
+ * @return string[]
+ */
+$jgor_flcf7_keep_elements = static function ( string $html ): array {
+	preg_match_all( '/<(script|style|svg|math)\b.*?<\/\1>/is', $html, $found );
+
+	return $found[0];
+};
+
+$jgor_flcf7_keep_script = '<script>if (a < b && c > d) { el.innerHTML = "<span>x</span>"; }</script>';
+$jgor_flcf7_keep_json   = '<script type="application/json">{"a":"</p><b>","u":"ä&b"}</script>';
+$jgor_flcf7_keep_style  = '<style>.x::before { content: "</p>"; }</style>';
+$jgor_flcf7_keep_svg    = '<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L10 10"></path></svg>';
+$jgor_flcf7_keep_nested = '<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><linearGradient id="g"/><svg viewBox="0 0 2 2"><path d="M0 0L2 2"/></svg><path d="M0 0L10 10"/></svg>';
+$jgor_flcf7_keep_math   = '<math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>';
+$jgor_flcf7_keep_fields = '[text* your-name placeholder "Your name"]' . "\n" . '[email* your-email placeholder "Your email"]' . "\n" . '[submit "Send"]';
+
+// Formatter of Contact Form 7 on (the default).
+$jgor_flcf7_keep_template = $jgor_flcf7_keep_script . "\n" . '<div class="icon">' . $jgor_flcf7_keep_svg . "</div>\n"
+	. '<!-- <script> in a comment is no element -->' . "\n" . $jgor_flcf7_keep_math . "\n" . $jgor_flcf7_keep_fields;
+$jgor_flcf7_keep_off      = $jgor_flcf7_keep_render( $jgor_flcf7_id_b, $jgor_flcf7_keep_template, false );
+$jgor_flcf7_keep          = $jgor_flcf7_keep_render( $jgor_flcf7_id_b, $jgor_flcf7_keep_template );
+$jgor_flcf7_keep_expected = $jgor_flcf7_keep_elements( $jgor_flcf7_keep_off );
+$jgor_flcf7_keep_missing  = array_filter(
+	$jgor_flcf7_keep_expected,
+	static function ( string $element ) use ( $jgor_flcf7_keep ): bool {
+		return ! str_contains( $jgor_flcf7_keep, $element );
+	}
+);
+jgor_flcf7_check( 'keep: Contact Form 7 prints the script, the SVG and the MathML of the template', 3 === count( $jgor_flcf7_keep_expected ), (string) count( $jgor_flcf7_keep_expected ) );
+jgor_flcf7_check( 'keep: every script, SVG and MathML element is printed as Contact Form 7 prints it', empty( $jgor_flcf7_keep_missing ), implode( ' | ', $jgor_flcf7_keep_missing ) );
+jgor_flcf7_check( 'keep: inline script unchanged', str_contains( $jgor_flcf7_keep, $jgor_flcf7_keep_script ) );
+jgor_flcf7_check( 'keep: SVG keeps viewBox', str_contains( $jgor_flcf7_keep, '<svg viewBox="0 0 10 10"' ) && ! str_contains( $jgor_flcf7_keep, 'viewbox' ) );
+jgor_flcf7_check( 'keep: fields are rebuilt next to scripts, SVG and MathML', 2 === substr_count( $jgor_flcf7_keep, 'jgor-flcf7-label' ) );
+jgor_flcf7_check( 'keep: comment with a script tag stays a comment', str_contains( $jgor_flcf7_keep, '<!-- <script> in a comment is no element -->' ) );
+jgor_flcf7_check( 'keep: no placeholder element left in the output', ! str_contains( $jgor_flcf7_keep, 'jgor-flcf7-keep' ) );
+
+// Formatter of Contact Form 7 off: the template reaches the plugin as written.
+$jgor_flcf7_keep_raw = $jgor_flcf7_keep_render(
+	$jgor_flcf7_id_b,
+	$jgor_flcf7_keep_script . "\n" . $jgor_flcf7_keep_json . "\n" . $jgor_flcf7_keep_style . "\n"
+	. '<div class="icon">' . $jgor_flcf7_keep_nested . "</div>\n" . $jgor_flcf7_keep_math . "\n" . $jgor_flcf7_keep_fields,
+	true,
+	false
+);
+jgor_flcf7_check( 'keep, formatter off: fields are rebuilt', 2 === substr_count( $jgor_flcf7_keep_raw, 'jgor-flcf7-label' ) );
+jgor_flcf7_check( 'keep, formatter off: inline script unchanged', str_contains( $jgor_flcf7_keep_raw, $jgor_flcf7_keep_script ) );
+jgor_flcf7_check( 'keep, formatter off: JSON script unchanged', str_contains( $jgor_flcf7_keep_raw, $jgor_flcf7_keep_json ) );
+jgor_flcf7_check( 'keep, formatter off: style unchanged', str_contains( $jgor_flcf7_keep_raw, $jgor_flcf7_keep_style ) );
+jgor_flcf7_check( 'keep, formatter off: nested SVG unchanged (viewBox, linearGradient, self-closing tags)', str_contains( $jgor_flcf7_keep_raw, '<div class="icon">' . $jgor_flcf7_keep_nested . '</div>' ) );
+jgor_flcf7_check( 'keep, formatter off: MathML unchanged', str_contains( $jgor_flcf7_keep_raw, $jgor_flcf7_keep_math ) );
+jgor_flcf7_check( 'keep, formatter off: no placeholder element left in the output', ! str_contains( $jgor_flcf7_keep_raw, 'jgor-flcf7-keep' ) );
+
+// An SVG inside a label: the label is not understood and stays as it is,
+// the SVG included; the field falls back to its placeholder.
+$jgor_flcf7_keep_label = $jgor_flcf7_keep_render(
+	$jgor_flcf7_id_b,
+	'<label> ' . $jgor_flcf7_keep_svg . ' Name [text* your-name placeholder "Your name"] </label>' . "\n" . '[submit "Send"]',
+	true,
+	false
+);
+jgor_flcf7_check( 'keep: label with an SVG is left alone, the SVG included', str_contains( $jgor_flcf7_keep_label, '<label> ' . $jgor_flcf7_keep_svg . ' Name ' ) && ! str_contains( $jgor_flcf7_keep_label, 'jgor-flcf7-keep' ) );
+jgor_flcf7_check( 'keep: the field of that label takes its placeholder as floating label', 1 === substr_count( $jgor_flcf7_keep_label, 'jgor-flcf7-label' ) );
+
+// An element without an end tag is not taken out; the form is still rebuilt.
+$jgor_flcf7_keep_open = $jgor_flcf7_keep_render(
+	$jgor_flcf7_id_b,
+	'[text* your-name placeholder "Your name"]' . "\n" . '[submit "Send"]' . "\n" . '<svg viewBox="0 0 1 1">',
+	true,
+	false
+);
+jgor_flcf7_check( 'keep: unclosed SVG does not stop the rebuild', 1 === substr_count( $jgor_flcf7_keep_open, 'jgor-flcf7-label' ) && ! str_contains( $jgor_flcf7_keep_open, 'jgor-flcf7-keep' ) );
+
+// A template that already carries the placeholder name is not rebuilt.
+$jgor_flcf7_keep_clash_template = '<div class="jgor-flcf7-keep">x</div>' . "\n" . '[text* your-name placeholder "Your name"]' . "\n" . '[submit "Send"]';
+$jgor_flcf7_keep_clash_off      = $jgor_flcf7_keep_render( $jgor_flcf7_id_b, $jgor_flcf7_keep_clash_template, false );
+$jgor_flcf7_keep_clash          = $jgor_flcf7_keep_render( $jgor_flcf7_id_b, $jgor_flcf7_keep_clash_template );
+jgor_flcf7_check( 'keep: a template with the placeholder name is rendered as Contact Form 7 renders it', ! str_contains( $jgor_flcf7_keep_clash, 'jgor-flcf7-label' ) && jgor_flcf7_norm_unit( $jgor_flcf7_keep_clash ) === jgor_flcf7_norm_unit( $jgor_flcf7_keep_clash_off ) );
+
 // Restore the option as it was before the run.
 if ( false === $jgor_flcf7_saved_option ) {
 	delete_option( 'jgor_flcf7_settings' );

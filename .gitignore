@@ -22,3 +22,6 @@ Thumbs.db
 
 # Ergebnisse der Browser-Matrix (tests/verify-browser.js)
 /tests/browser-results/
+
+# Audit-Berichte (lokale Arbeitsunterlagen, nicht Teil des Repos)
+AUDIT-*.md

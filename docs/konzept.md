@@ -1,6 +1,6 @@
 # Floating Labels for CF7 – Konzept und Aufbau
 
-Version: 2.42 · Stand: 02.11.2026 · Plugin-Version: 1.0.0 (am 02.11.2026 bei WordPress.org eingereicht; warten auf das Review-Team, danach SVN und GlotPress)
+Version: 2.43 · Stand: 27.11.2026 · Plugin-Version: 1.0.0 (am 02.11.2026 bei WordPress.org eingereicht; warten auf das Review-Team, danach SVN und GlotPress; Stand im Repo seit Schritt 26 neuer als das eingereichte ZIP)
 
 ## 1. Zweck
 
@@ -87,7 +87,7 @@ floating-labels-for-cf7/
 │   └── languages/floating-labels-for-cf7.pot  Übersetzungsvorlage (wp i18n make-pot plugin … --slug=floating-labels-for-cf7)
 ├── tests/
 │   ├── create-test-forms.php         Testformulare und Seite „Contact“ anlegen (wp eval-file)
-│   ├── verify-markup.php             88 PASS/FAIL-Prüfungen für Modul 2 und das Design je Platzierung (wp eval-file)
+│   ├── verify-markup.php             146 PASS/FAIL-Prüfungen für Modul 2 und das Design je Platzierung (wp eval-file)
 │   ├── verify-admin.php              54 PASS/FAIL-Prüfungen für Modul 4 (wp eval-file)
 │   ├── verify-design.php             29 PASS/FAIL-Prüfungen für die Design-Einstellungen (wp eval-file)
 │   ├── verify-samples.php            37 PASS/FAIL-Prüfungen für die Beispielseite (wp eval-file)
@@ -95,7 +95,7 @@ floating-labels-for-cf7/
 │   ├── verify-form-panel.php         PASS/FAIL-Prüfungen für Modul 7, Tab im CF7-Editor (wp eval-file; Schritt 16)
 │   ├── verify-browser.js             Browser-Matrix: 67 Prüfungen je Browser in Chromium, Edge, Firefox (bodhran) und Edge, Chrome, Firefox (Windows-VM) über die Toolchain-Stufe 10 (Node; Schritt 19)
 │   ├── browser-results/              Ergebnisse der Browser-Matrix: Screenshots, werte.json, index.html je Lauf (nicht versioniert)
-│   └── verify-editor-js.mjs          99 PASS/FAIL-Prüfungen für das Editor-Script (node)
+│   └── verify-editor-js.mjs          104 PASS/FAIL-Prüfungen für das Editor-Script (node)
 ├── docs/
 │   ├── konzept.md                    dieses Dokument
 │   ├── assets-erzeugen.py            Icon (SVG und APNG) und Banner (APNG), Pillow
@@ -539,6 +539,30 @@ DOMDocument (`ext-dom`):
   (UTF-8 und Entities geprüft, `Straße & Ort` → `Straße &amp; Ort`).
 - Das Fragment ist klein (ein Formular), der Umbau läuft einmal je Rendern;
   kein Cache nötig.
+- Seit 2.43 bleiben `script`, `style`, `svg` und `math` aus dem Durchlauf
+  heraus. Der HTML-4-Parser hinter DOMDocument schneidet sonst Schluss-Tags
+  aus Script- und Style-Inhalten (`"<span>x</span>"` wird `"<span>x"`) und
+  schreibt SVG- und MathML-Namen klein (`viewBox` → `viewbox`,
+  `linearGradient` → `lineargradient`). `protect()` ersetzt jedes dieser
+  Elemente samt Inhalt vor dem Laden durch ein leeres Platzhalter-Element
+  `<jgor-flcf7-keep data-i="N"></jgor-flcf7-keep>`, `restore()` setzt den
+  Originaltext nach dem Speichern zeichengleich zurück.
+  - Ein Element und kein Kommentar: Kommentare überspringt der Umbau, ein
+    unbekanntes Element nicht. Ein Label oder Absatz mit einem solchen
+    Element gilt weiter als „nicht verstanden“ und bleibt, wie er ist.
+  - `script` und `style` enden am ersten Schluss-Tag wie im Browser; bei
+    `svg` und `math` wird die Verschachtelung gezählt, ein selbstschließendes
+    Start-Tag öffnet nichts. HTML-Kommentare werden übersprungen. Ein Element
+    ohne Schluss-Tag bleibt im HTML und läuft wie bisher durch den Parser.
+  - Sicherheitsnetz: Kommt der Name `jgor-flcf7-keep` schon im Formular vor,
+    oder fehlt nach dem Durchlauf ein Platzhalter oder ist einer doppelt →
+    Original-HTML.
+  - Grenze: CF7 formatiert das Template vor dem Filter selbst
+    (`wpcf7_autop`) und verändert dabei manche dieser Elemente schon
+    (Schluss-Tags in JSON-Scripten und Style-Inhalten, verschachteltes SVG).
+    Das Plugin gibt aus, was CF7 liefert; mit ausgeschaltetem Formatter
+    (`WPCF7_AUTOP`, Filter `wpcf7_autop_or_not`) kommt das Template
+    zeichengleich zurück.
 
 Sollte `WP_HTML_Processor` in einer späteren WP-Version Einfügen unterstützen,
 kann der Umbau darauf wechseln (Abschnitt 15).
@@ -1250,7 +1274,11 @@ global.
   `withShortcodeDesign()`, entfällt ohne Werte); von Hand auch im
   klassischen Editor nutzbar. `cleanDesign()` behält nur bekannte
   Properties mit nicht leeren Werten und entfernt Zeichen, die den
-  Shortcode brechen würden; die Werte selbst prüft der Server.
+  Shortcode brechen würden, seit 2.43 auch `$`; die Werte selbst prüft der
+  Server. `withShortcodeAttribute()` schreibt das Attribut seit 2.43 über
+  Ersetzungsfunktionen statt über eine Ersetzungs-Zeichenkette (dort liest
+  `String.replace()` `$&`, `` $` `` und `$1` als Muster und kopierte Teile
+  des Shortcodes in den Wert) und entfernt `"` aus dem Wert.
 - Reset je Panel (seit 2.13, Schritt 11): am Ende jedes Design-Panels ein
   `Button` „Reset colours“ / „Reset sizes“ / „Reset animation“ / „Reset
   focus effect“ (`variant: 'secondary'`, 2.24), der nur die Properties dieser
@@ -1345,7 +1373,8 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
 ```
 
 - `tests/verify-markup.php` rendert die Formulare per `form_html()` und
-  prüft 128 Punkte (Exit-Code ungleich 0 bei Fehlern): Formular (h) mit
+  prüft 146 Punkte (Exit-Code ungleich 0 bei Fehlern; 18 davon seit 2.43
+  zum Schutz von `script`, `style`, `svg` und `math`, siehe 7.6): Formular (h) mit
   Datum und Selects (7.8: Wrap-Klassen, geleerte Leeroption, Label aus
   `first_as_label`, `multiple` und label-loses `include_blank` unberührt,
   Typen- und Modus-Steuerung), Sicherheitsnetz von
@@ -1442,8 +1471,8 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
   Text-Domain an jedem `__()`
   und `_x()`) und kein
   Enqueue ohne registrierten Block (Registry wird wiederhergestellt).
-- `tests/verify-editor-js.mjs` prüft das Editor-Script unter Node (99
-  Punkte): die `wp.*`-Pakete sind Stubs, `createElement` liefert einfache
+- `tests/verify-editor-js.mjs` prüft das Editor-Script unter Node (104
+  Punkte, 5 davon seit 2.43 zu `$` und `"` in Attributwerten): die `wp.*`-Pakete sind Stubs, `createElement` liefert einfache
   Objekte (Funktionskomponenten wie die Farbzeile werden beim Suchen im
   Baum aufgerufen), `useSettings` liefert eine kleine Palette, die
   Server-Daten sind mit den 22 Properties gestubbt; geprüft
@@ -1969,6 +1998,24 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
     Nach der Freischaltung `svn co`, `plugin/` nach `svn/trunk/`, `svn cp
     trunk tags/1.0.0`, `assets/` nach `svn/assets/`, `svn ci`; danach die
     deutschen Übersetzungen (du und Sie) über GlotPress.
+26. Code-Audit und Einreichungsprüfung am 26.11.2026 (Bericht lokal unter
+    `.claude/AUDIT-2026-11-26.md`, per `.gitignore` ausgeschlossen): keine
+    Sicherheitslücke, ein mittlerer Befund und ein Fehler im Editor-Script,
+    beide am 27.11.2026 behoben:
+    - Modul 2: `script`, `style`, `svg` und `math` bleiben aus dem
+      DOMDocument-Durchlauf heraus (`protect()`, `element_end()`,
+      `restore()`, 7.6).
+    - Modul 5: `$`-Folgen und `"` in Attributwerten des Shortcode-Blocks
+      (`withShortcodeAttribute()`, `cleanDesign()`, 10.1).
+    - Gegenprobe: gegen den Stand vor der Änderung schlagen 9 der neuen
+      Prüfungen in `verify-markup.php` und 5 in `verify-editor-js.mjs` fehl.
+    - `composer check`-Werkzeuge (PHPCS, PHPStan), Plugin Check in beiden
+      Modi und alle Prüfscripte (146/65/40/28/41/30, Editor-JS 104) ohne
+      Befund.
+    - Offen: ZIP neu bauen, Hostsharing nachziehen, neues ZIP beim
+      Review-Team hochladen; die übrigen Hinweise des Berichts (vorhandenes
+      `style`-Attribut am Wrapper, Formatprüfung der Design-Felder im
+      Editor).
 
 ## 15. Offen
 
@@ -2067,3 +2114,4 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
 | 2.40 | 02.11.2026 | Schritt 24: Release-ZIP neu gebaut (18 Dateien, 85 KB) und Plugin Check ohne Befund, auch experimentell und niedrige Schwere (§13, §14) |
 | 2.41 | 02.11.2026 | Schritt 24: GitHub-Repo öffentlich, Ruleset „main schützen“ angelegt und geprüft |
 | 2.42 | 02.11.2026 | Schritt 25: bei WordPress.org eingereicht; Kopfzeile |
+| 2.43 | 27.11.2026 | Schritt 26: Befunde aus Code-Audit behoben: `script`, `style`, `svg` und `math` bleiben aus dem DOMDocument-Durchlauf heraus (7.6, `protect()`/`restore()`), `$` und `"` in Attributwerten des Shortcode-Blocks (10.1); Prüfzähler 146 und 104 (§3, §13); Kopfzeile |
