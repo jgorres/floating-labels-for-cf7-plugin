@@ -485,7 +485,12 @@ final class JGOR_FLCF7_Admin {
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Floating Labels for CF7', 'floating-labels-for-cf7' ); ?></h1>
 			<?php settings_errors( JGOR_FLCF7_Settings::GROUP ); ?>
-			<p><?php esc_html_e( 'These are the defaults for every Contact Form 7 form on this site. Override them per form in the tab "Floating labels" of the form editor (or in its "Additional Settings" tab), or per placement in the block editor: select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels "Floating labels" in the block sidebar. The section "Per form, per placement, per field" at the end of this screen has the details.', 'floating-labels-for-cf7' ); ?></p>
+			<p><?php esc_html_e( 'These are the defaults for every Contact Form 7 form on this site. You can override them in two more places:', 'floating-labels-for-cf7' ); ?></p>
+			<ul class="ul-disc">
+				<li><strong><?php esc_html_e( 'Per form:', 'floating-labels-for-cf7' ); ?></strong> <?php esc_html_e( 'Open the tab "Floating labels" in the form editor of Contact Form 7 (or its "Additional Settings" tab).', 'floating-labels-for-cf7' ); ?></li>
+				<li><strong><?php esc_html_e( 'Per placement, in the block editor:', 'floating-labels-for-cf7' ); ?></strong> <?php esc_html_e( 'Select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels "Floating labels" in the block sidebar.', 'floating-labels-for-cf7' ); ?></li>
+			</ul>
+			<p><?php esc_html_e( 'The section "Per form, per placement, per field" at the end of this screen has the details.', 'floating-labels-for-cf7' ); ?></p>
 			<?php
 			/**
 			 * Fires on the settings screen between the intro and the settings form.

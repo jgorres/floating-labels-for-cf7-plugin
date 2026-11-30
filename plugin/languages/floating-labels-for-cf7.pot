@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T07:26:13+00:00\n"
+"POT-Creation-Date: 2026-11-30T07:32:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: floating-labels-for-cf7\n"
@@ -99,27 +99,27 @@ msgid "The settings of this screen apply to every form. Override them per form, 
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:289
-#: includes/class-jgor-flcf7-admin.php:918
+#: includes/class-jgor-flcf7-admin.php:923
 msgid "Per form"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:289
-#: includes/class-jgor-flcf7-admin.php:919
+#: includes/class-jgor-flcf7-admin.php:924
 msgid "Open the tab \"Floating labels\" in the editor of the form and pick the values; they are saved as these lines in the \"Additional Settings\" tab, which you can also write by hand:"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:291
-#: includes/class-jgor-flcf7-admin.php:922
+#: includes/class-jgor-flcf7-admin.php:927
 msgid "Per placement"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:293
-#: includes/class-jgor-flcf7-admin.php:926
+#: includes/class-jgor-flcf7-admin.php:931
 msgid "Per field"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:293
-#: includes/class-jgor-flcf7-admin.php:927
+#: includes/class-jgor-flcf7-admin.php:932
 msgid "Add the option jgor_nofloat to the form-tag, before any quoted value:"
 msgstr ""
 
@@ -182,7 +182,7 @@ msgid "Field types"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:427
-#: includes/class-jgor-flcf7-admin.php:713
+#: includes/class-jgor-flcf7-admin.php:718
 msgid "Fields with floating labels"
 msgstr ""
 
@@ -191,14 +191,14 @@ msgid "Appearance"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:430
-#: includes/class-jgor-flcf7-admin.php:739
+#: includes/class-jgor-flcf7-admin.php:744
 #: includes/class-jgor-flcf7-form-panel.php:190
 #: assets/js/block-editor.js:215
 msgid "Variant"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:431
-#: includes/class-jgor-flcf7-admin.php:767
+#: includes/class-jgor-flcf7-admin.php:772
 #: includes/class-jgor-flcf7-form-panel.php:200
 #: assets/js/block-editor.js:225
 msgid "Focus effect"
@@ -214,27 +214,27 @@ msgid "Required fields"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:434
-#: includes/class-jgor-flcf7-admin.php:991
+#: includes/class-jgor-flcf7-admin.php:996
 msgid "Submit button on errors"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:437
-#: includes/class-jgor-flcf7-admin.php:961
+#: includes/class-jgor-flcf7-admin.php:966
 msgid "Colours"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:438
-#: includes/class-jgor-flcf7-admin.php:963
+#: includes/class-jgor-flcf7-admin.php:968
 msgid "Sizes"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:439
-#: includes/class-jgor-flcf7-admin.php:965
+#: includes/class-jgor-flcf7-admin.php:970
 msgid "Floated label and animation"
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:440
-#: includes/class-jgor-flcf7-admin.php:967
+#: includes/class-jgor-flcf7-admin.php:972
 msgid "Glow and running light"
 msgstr ""
 
@@ -255,334 +255,354 @@ msgid "Settings saved."
 msgstr ""
 
 #: includes/class-jgor-flcf7-admin.php:488
-msgid "These are the defaults for every Contact Form 7 form on this site. Override them per form in the tab \"Floating labels\" of the form editor (or in its \"Additional Settings\" tab), or per placement in the block editor: select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels \"Floating labels\" in the block sidebar. The section \"Per form, per placement, per field\" at the end of this screen has the details."
+msgid "These are the defaults for every Contact Form 7 form on this site. You can override them in two more places:"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:499
+#: includes/class-jgor-flcf7-admin.php:490
+msgid "Per form:"
+msgstr ""
+
+#: includes/class-jgor-flcf7-admin.php:490
+msgid "Open the tab \"Floating labels\" in the form editor of Contact Form 7 (or its \"Additional Settings\" tab)."
+msgstr ""
+
+#: includes/class-jgor-flcf7-admin.php:491
+msgid "Per placement, in the block editor:"
+msgstr ""
+
+#: includes/class-jgor-flcf7-admin.php:491
+msgid "Select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels \"Floating labels\" in the block sidebar."
+msgstr ""
+
+#: includes/class-jgor-flcf7-admin.php:493
+msgid "The section \"Per form, per placement, per field\" at the end of this screen has the details."
+msgstr ""
+
+#: includes/class-jgor-flcf7-admin.php:504
 msgid "Some settings are fixed in code through the filter jgor_flcf7_settings. They are shown disabled."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:521
+#: includes/class-jgor-flcf7-admin.php:526
 msgid "Sample page and forms created."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:522
+#: includes/class-jgor-flcf7-admin.php:527
 msgid "Sample page and forms removed."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:523
+#: includes/class-jgor-flcf7-admin.php:528
 msgid "The sample page already exists."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:524
+#: includes/class-jgor-flcf7-admin.php:529
 msgid "There is no sample page to remove."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:525
+#: includes/class-jgor-flcf7-admin.php:530
 msgid "Contact Form 7 is not active, so the sample forms cannot be created."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:526
+#: includes/class-jgor-flcf7-admin.php:531
 msgid "The sample page could not be created. Check that you may create pages and contact forms."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:540
+#: includes/class-jgor-flcf7-admin.php:545
 msgid "Where the text of a floating label comes from. All sources can be active: a label in the form template wins over a placeholder, and loose text is used only when there is neither."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:549
+#: includes/class-jgor-flcf7-admin.php:554
 msgid "Only fields of these Contact Form 7 types get a floating label. The label of a date field stays floated (browsers show a format mask), and so does the label of a select, except while its blank option is selected. Checkboxes, radio buttons, selects with multiple choice, files and quizzes never get one."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:558
+#: includes/class-jgor-flcf7-admin.php:563
 msgid "Colours, sizes and timing of the fields. Leave a field empty to keep the default; only the values you change are printed, as CSS custom properties on the .wpcf7 wrapper, right after the stylesheet."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:574
+#: includes/class-jgor-flcf7-admin.php:579
 msgid "Use the text of a label in the form template"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:575
+#: includes/class-jgor-flcf7-admin.php:580
 msgid "The <label> that encloses the field, as in the default template, or a <label for=\"...\"> that points at the id of the field."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:582
+#: includes/class-jgor-flcf7-admin.php:587
 msgid "Use the placeholder of the field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:583
+#: includes/class-jgor-flcf7-admin.php:588
 msgid "The placeholder option of the form-tag becomes the label text; the placeholder itself is replaced by a single space."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:590
+#: includes/class-jgor-flcf7-admin.php:595
 msgid "Use loose text in front of the field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:591
+#: includes/class-jgor-flcf7-admin.php:596
 msgid "For templates without a label and without a placeholder, such as the default template of Contact Form 7 before version 5.4: the text right in front of the field, or the paragraph just before it, becomes the label text. A heuristic, off by default; check the result and add the option jgor_nofloat to fields that should keep their text."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:610
+#: includes/class-jgor-flcf7-admin.php:615
 msgid "Load the stylesheet of the plugin"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:611
+#: includes/class-jgor-flcf7-admin.php:616
 msgid "Untick when your theme styles the classes jgor-flcf7-* itself; the design values below are then not printed either. The stylesheet follows the loading policy of Contact Form 7."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:615
+#: includes/class-jgor-flcf7-admin.php:620
 msgid "Only on pages with a form"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:616
+#: includes/class-jgor-flcf7-admin.php:621
 msgid "Contact Form 7 loads its stylesheet on every page, and so does this plugin by default. Tick to load it only on single posts and pages whose content holds the Contact Form 7 block or shortcode. A form rendered elsewhere, for example in a widget, a template part or an archive, still gets the stylesheet, but late in the footer, so it may show unstyled for a moment."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:623
+#: includes/class-jgor-flcf7-admin.php:628
 msgid "Append an asterisk to the label of required fields"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:624
+#: includes/class-jgor-flcf7-admin.php:629
 msgid "Shown through CSS behind the label of fields with aria-required=\"true\"."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:631
+#: includes/class-jgor-flcf7-admin.php:636
 msgid "Shown on the submit button, in the error colour, while the form has validation errors; the label of each invalid field floats up and the message appears inside the field. Leave empty to change only the colour of the button."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:636
+#: includes/class-jgor-flcf7-admin.php:641
 msgid "Pick a colour or leave the field empty to keep the default shown as \"Default\" in the picker. The Filled variant uses a light grey, rgba(0, 0, 0, 0.06), as its default background."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:640
+#: includes/class-jgor-flcf7-admin.php:645
 #: assets/js/block-editor.js:167
 msgid "A number with px, em, rem or %, for example 0.9em. The font size of the field also scales the label and the padding; 1em keeps the size of the surrounding text."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:644
+#: includes/class-jgor-flcf7-admin.php:649
 #: assets/js/block-editor.js:173
 msgid "Scale of the floated label between 0.5 and 1; duration of the transitions with s or ms."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:648
+#: includes/class-jgor-flcf7-admin.php:653
 msgid "Used by the focus effect chosen under Appearance: the colour of the glow and of the running light, the size of the glow, the width of the running light, and the duration of one pulse or one round with s or ms."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:725
+#: includes/class-jgor-flcf7-admin.php:730
 msgid "Untick every type to switch floating labels off without losing the other settings."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:742
+#: includes/class-jgor-flcf7-admin.php:747
 #: includes/class-jgor-flcf7-form-panel.php:192
 #: assets/js/block-editor.js:218
 msgid "Outlined"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:743
+#: includes/class-jgor-flcf7-admin.php:748
 msgid "Border all round; the label floats onto the border line."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:746
+#: includes/class-jgor-flcf7-admin.php:751
 #: includes/class-jgor-flcf7-form-panel.php:193
 #: assets/js/block-editor.js:219
 msgid "Filled"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:747
+#: includes/class-jgor-flcf7-admin.php:752
 msgid "Tinted box with a bottom line; the label floats inside the box."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:750
+#: includes/class-jgor-flcf7-admin.php:755
 #: includes/class-jgor-flcf7-form-panel.php:194
 #: assets/js/block-editor.js:220
 msgid "Minimal"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:751
+#: includes/class-jgor-flcf7-admin.php:756
 msgid "No colours, borders or backgrounds; your theme styles the field, the label floats above it."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:770
+#: includes/class-jgor-flcf7-admin.php:775
 #: includes/class-jgor-flcf7-form-panel.php:202
 #: assets/js/block-editor.js:228
 msgid "None"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:771
+#: includes/class-jgor-flcf7-admin.php:776
 msgid "The border changes colour only."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:774
+#: includes/class-jgor-flcf7-admin.php:779
 #: includes/class-jgor-flcf7-form-panel.php:203
 #: assets/js/block-editor.js:229
 msgid "Glow"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:775
+#: includes/class-jgor-flcf7-admin.php:780
 msgid "A soft glow around the focused field."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:778
+#: includes/class-jgor-flcf7-admin.php:783
 #: includes/class-jgor-flcf7-form-panel.php:204
 #: assets/js/block-editor.js:230
 msgid "Pulsing glow"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:779
+#: includes/class-jgor-flcf7-admin.php:784
 msgid "The glow swells and fades while the field has focus."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:782
+#: includes/class-jgor-flcf7-admin.php:787
 #: includes/class-jgor-flcf7-form-panel.php:205
 #: assets/js/block-editor.js:231
 msgid "Running light"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:783
+#: includes/class-jgor-flcf7-admin.php:788
 msgid "A light runs around the border of the focused field."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:786
+#: includes/class-jgor-flcf7-admin.php:791
 msgid "Pure CSS, shown while a field has focus. Colour, size, width and duration are set under Design. Visitors who prefer reduced motion see the glow and the running light without movement."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:889
+#: includes/class-jgor-flcf7-admin.php:894
 msgid "CSS custom properties in effect"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:891
+#: includes/class-jgor-flcf7-admin.php:896
 msgid "The values in effect as CSS custom properties, for a child theme or Appearance > Customize > Additional CSS. To style one form only, replace .wpcf7 with the id of its wrapper, for example [id^=\"wpcf7-f123-\"], or with a class you add through the html_class attribute."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:906
+#: includes/class-jgor-flcf7-admin.php:911
 msgid "Fixed in code through the filter jgor_flcf7_settings; the value shown is the one in effect."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:916
+#: includes/class-jgor-flcf7-admin.php:921
 msgid "The settings above apply to every form. Override them per form, per placement or per field; later layers win."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:930
+#: includes/class-jgor-flcf7-admin.php:935
 msgid "For developers"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:931
+#: includes/class-jgor-flcf7-admin.php:936
 msgid "Filters: jgor_flcf7_settings (fix settings in code), jgor_flcf7_form_settings (per rendering), jgor_flcf7_enabled (per form), jgor_flcf7_label_text (per field), jgor_flcf7_field_types (selectable types)."
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:983
+#: includes/class-jgor-flcf7-admin.php:988
 msgid "Label"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:984
+#: includes/class-jgor-flcf7-admin.php:989
 msgid "Label of the focused field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:985
+#: includes/class-jgor-flcf7-admin.php:990
 msgid "Label of an invalid field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:986
+#: includes/class-jgor-flcf7-admin.php:991
 msgid "Border"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:987
+#: includes/class-jgor-flcf7-admin.php:992
 msgid "Border of the focused field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:988
+#: includes/class-jgor-flcf7-admin.php:993
 msgid "Border of an invalid field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:989
+#: includes/class-jgor-flcf7-admin.php:994
 msgid "Field background (Outlined)"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:990
+#: includes/class-jgor-flcf7-admin.php:995
 msgid "Field background (Filled)"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:992
+#: includes/class-jgor-flcf7-admin.php:997
 msgid "Text of the submit button on errors"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:993
+#: includes/class-jgor-flcf7-admin.php:998
 msgid "Font size of the field"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:994
+#: includes/class-jgor-flcf7-admin.php:999
 msgid "Font size of the label at rest"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:995
+#: includes/class-jgor-flcf7-admin.php:1000
 msgid "Horizontal padding"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:996
+#: includes/class-jgor-flcf7-admin.php:1001
 msgid "Vertical padding"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:997
+#: includes/class-jgor-flcf7-admin.php:1002
 msgid "Border width"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:998
+#: includes/class-jgor-flcf7-admin.php:1003
 msgid "Corner radius"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:999
+#: includes/class-jgor-flcf7-admin.php:1004
 msgid "Scale of the floated label"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1000
+#: includes/class-jgor-flcf7-admin.php:1005
 msgid "Transition duration"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1001
+#: includes/class-jgor-flcf7-admin.php:1006
 msgid "Colour of the focus effect"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1002
+#: includes/class-jgor-flcf7-admin.php:1007
 msgid "Size of the glow"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1003
+#: includes/class-jgor-flcf7-admin.php:1008
 msgid "Width of the running light"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1004
+#: includes/class-jgor-flcf7-admin.php:1009
 msgid "Duration of one pulse or round"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1021
+#: includes/class-jgor-flcf7-admin.php:1026
 msgid "Text"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1022
+#: includes/class-jgor-flcf7-admin.php:1027
 msgid "Email"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1023
+#: includes/class-jgor-flcf7-admin.php:1028
 msgid "URL"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1024
+#: includes/class-jgor-flcf7-admin.php:1029
 msgid "Telephone"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1025
+#: includes/class-jgor-flcf7-admin.php:1030
 msgid "Number"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1026
+#: includes/class-jgor-flcf7-admin.php:1031
 msgid "Date"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1027
+#: includes/class-jgor-flcf7-admin.php:1032
 msgid "Text area"
 msgstr ""
 
-#: includes/class-jgor-flcf7-admin.php:1028
+#: includes/class-jgor-flcf7-admin.php:1033
 msgid "Select"
 msgstr ""
 

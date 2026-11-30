@@ -187,6 +187,7 @@ The stylesheet is an enqueued file, so it loads under any policy. Values you cha
 
 = 1.1.0 =
 * Adds a friendly, dismissible request for a review on WordPress.org, shown to administrators on the dashboard, the plugin list and the plugin's settings screen once the plugin has been active for 14 days and Contact Form 7 is active. Each administrator decides separately: rate, remind later or never show again. No data is sent.
+* Settings screen: the intro below the heading now lists as two separate points where the defaults can be overridden, per form in the form editor and per placement in the panels "Floating labels" of the block editor.
 
 = 1.0.0 =
 * Initial release.

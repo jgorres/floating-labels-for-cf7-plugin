@@ -1,6 +1,6 @@
 # Floating Labels for CF7 – Konzept und Aufbau
 
-Version: 2.45 · Stand: 30.11.2026 · Plugin-Version: 1.1.0 (1.0.0 seit 29.11.2026 im WordPress-Verzeichnis, SVN r3833330; deutsche Übersetzungen du und Sie seit 30.11.2026 in GlotPress freigegeben; 1.1.0 mit dem Bewertungshinweis im Repo vorbereitet, Release offen)
+Version: 2.46 · Stand: 30.11.2026 · Plugin-Version: 1.1.0 (1.0.0 seit 29.11.2026 im WordPress-Verzeichnis, SVN r3833330; deutsche Übersetzungen du und Sie seit 30.11.2026 in GlotPress freigegeben; 1.1.0 mit dem Bewertungshinweis im Repo vorbereitet, Release offen)
 
 ## 1. Zweck
 
@@ -842,9 +842,14 @@ Release.
   `do_settings_sections()`, `submit_button()`; `register_setting()` und
   `sanitize()` kommen aus Modul 1.
 - Unter der Überschrift (nach `settings_errors()`, seit 2.14 auf Wunsch des
-  Nutzers) ein Absatz: die Werte dieser Seite sind die Standardwerte für
-  alle Formulare, übersteuerbar je Formular (Additional Settings) und je
-  Platzierung im Block-Editor (Panels „Floating labels“), mit Verweis auf
+  Nutzers) die Einleitung, seit 2.46 (Schritt 29) dreiteilig, damit der
+  Hinweis auf den Block-Editor nicht im Fließtext untergeht: ein Satz (die
+  Werte dieser Seite sind die Standardwerte für alle Formulare), eine Liste
+  `ul.ul-disc` mit zwei Punkten, je mit fettem Vorspann („Per form:“ Tab
+  „Floating labels“ im Formular-Editor oder Additional Settings; „Per
+  placement, in the block editor:“ Contact-Form-7-Block oder Shortcode-Block
+  auswählen, Panels „Floating labels“ in der Seitenleiste), und ein Absatz
+  mit Verweis auf
   die Sektion „Per form, per placement, per field“. Der Hinweistext
   `text_per_placement()` nennt seit 2.14 auch die Reset-Buttons (10).
 - Fünf Sektionen: „Label sources“ (Checkboxen `mode_label`,
@@ -2078,6 +2083,12 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
     - Offen: Release 1.1.0 (ZIP, SVN `trunk` und `tags/1.1.0`), danach die
       sechs Texte und die neuen Readme-Zeilen in GlotPress nachziehen;
       „Tested up to“ 7.2 ab 08.12.2026.
+29. Einleitung der Einstellungsseite (30.11.2026, Wunsch des Nutzers): Der
+    Hinweis, dass sich die Vorgaben auch in den Panels des Block-Editors
+    setzen lassen, stand mitten in einem langen Absatz und wurde übersehen.
+    Jetzt Satz, Liste mit zwei Punkten und Verweis (9); ein Text entfällt,
+    sechs kommen hinzu (`.pot` 222). `verify-admin.php` prüft die neue
+    Form; Changelog-Zeile unter 1.1.0.
 
 ## 15. Offen
 
@@ -2179,3 +2190,4 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
 | 2.43 | 27.11.2026 | Schritt 26: Befunde aus Code-Audit behoben: `script`, `style`, `svg` und `math` bleiben aus dem DOMDocument-Durchlauf heraus (7.6, `protect()`/`restore()`), `$` und `"` in Attributwerten des Shortcode-Blocks (10.1); Prüfzähler 146 und 104 (§3, §13); Kopfzeile |
 | 2.44 | 27.11.2026 | Schritt 27: vorhandenes `style`-Attribut am Wrapper bleibt erhalten, Formatprüfung der Design-Felder im Editor (`isValidDesignValue()`, 10.1), readme-FAQ zum endgültigen Löschen der Beispielseite; `.pot` 210, Prüfzähler 148 und 113 (§3, §13) |
 | 2.45 | 30.11.2026 | Schritt 28: Freischaltung und SVN-Upload 1.0.0 (r3833330), GlotPress du und Sie freigegeben; Version 1.1.0 mit Bewertungshinweis aus `_review-notice` (Vorlage 1.1.0): Klassendatei, Einbau in Hauptdatei, Aktivierung und `uninstall.php`, Bedingung „Contact Form 7 aktiv“, Screen-ID der Einstellungsseite über den Filter (§3, §12, §14); Kopfzeile |
+| 2.46 | 30.11.2026 | Schritt 29: Einleitung der Einstellungsseite als Satz, Liste (je Formular, je Platzierung im Block-Editor) und Verweis statt eines langen Absatzes (§9, §14); `.pot` 222 |
