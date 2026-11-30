@@ -263,6 +263,3 @@ msgstr "Neu: ein freundlicher, ausblendbarer Hinweis mit der Bitte um eine Rezen
 
 msgid "Settings screen: the intro below the heading now lists as two separate points where the defaults can be overridden, per form in the form editor and per placement in the panels \"Floating labels\" of the block editor."
 msgstr "Einstellungsseite: Die Einleitung unter der Überschrift nennt jetzt in zwei getrennten Punkten, wo sich die Standardwerte überschreiben lassen: je Formular im Formular-Editor und je Einbindung in den Bedienfeldern „Floating Labels“ des Block-Editors."
-
-msgid "Adds a dismissible review request for administrators; no functional changes."
-msgstr "Neu: ein ausblendbarer Hinweis mit der Bitte um eine Rezension für Administratoren; keine funktionalen Änderungen."
