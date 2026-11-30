@@ -3,7 +3,7 @@
  * Plugin Name:       Floating Labels for CF7
  * Plugin URI:        https://github.com/jgorres/floating-labels-for-cf7-plugin
  * Description:       Turns placeholders and labels of Contact Form 7 fields into floating labels. Pure CSS, no JavaScript.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  contact-form-7
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * JGOR_FLCF7_VERSION must be kept in sync with the "Version" header above on
  * every release; build.sh refuses to package the plugin otherwise.
  */
-define( 'JGOR_FLCF7_VERSION', '1.0.0' );
+define( 'JGOR_FLCF7_VERSION', '1.1.0' );
 define( 'JGOR_FLCF7_MIN_PHP', '8.1' );
 define( 'JGOR_FLCF7_FILE', __FILE__ );
 define( 'JGOR_FLCF7_PATH', plugin_dir_path( __FILE__ ) );
@@ -50,6 +50,7 @@ function jgor_flcf7_includes() {
 		'class-jgor-flcf7-placement-design.php',
 		'class-jgor-flcf7-samples.php',
 		'class-jgor-flcf7-form-panel.php',
+		'class-jgor-flcf7-review-notice.php',
 		'class-jgor-flcf7-plugin.php',
 	);
 
@@ -61,6 +62,41 @@ function jgor_flcf7_includes() {
 	}
 }
 jgor_flcf7_includes();
+
+/**
+ * Tells the review notice whether the plugin is in use.
+ *
+ * The plugin does nothing without Contact Form 7, so it does not ask for a
+ * review while Contact Form 7 is missing or inactive. The notice calls this
+ * on "admin_notices", long after all plugins are loaded; the check is a
+ * class lookup and costs no database query.
+ *
+ * @return bool True when Contact Form 7 is active.
+ */
+function jgor_flcf7_is_in_use(): bool {
+	return class_exists( 'WPCF7_ContactForm' );
+}
+
+/*
+ * Review notice (shared module): asks administrators for a review on
+ * WordPress.org once the plugin has been active for 14 days. Shown on the
+ * dashboard, the plugin list and the plugin's own settings screen only.
+ *
+ * The 'screens' argument stays empty on purpose: the settings screen lives
+ * below the menu of Contact Form 7, and WordPress builds its screen ID from
+ * the translated title of that menu ("contact_page_…" in English,
+ * "formulare_page_…" in German). JGOR_FLCF7_Admin adds the real ID at run
+ * time through the filter jgor_flcf7_review_notice_screens.
+ */
+if ( class_exists( 'JGOR_FLCF7_Review_Notice' ) ) {
+	JGOR_FLCF7_Review_Notice::init(
+		array(
+			'name'      => 'Floating Labels for CF7',
+			'screens'   => array(),
+			'is_in_use' => 'jgor_flcf7_is_in_use',
+		)
+	);
+}
 
 /**
  * Starts the plugin once all plugins are loaded.
@@ -112,6 +148,12 @@ function jgor_flcf7_activate() {
 	// Asks once, on the next admin screen, whether to create the sample page.
 	if ( class_exists( 'JGOR_FLCF7_Samples' ) ) {
 		set_transient( JGOR_FLCF7_Samples::TRANSIENT, 1, HOUR_IN_SECONDS );
+	}
+
+	// Starts the waiting period of the review notice; never overwrites an
+	// existing date, so deactivating and reactivating does not reset it.
+	if ( class_exists( 'JGOR_FLCF7_Review_Notice' ) ) {
+		JGOR_FLCF7_Review_Notice::activate();
 	}
 }
 register_activation_hook( __FILE__, 'jgor_flcf7_activate' );

@@ -144,6 +144,37 @@ final class JGOR_FLCF7_Admin {
 		add_action( 'admin_init', array( $this, 'register_fields' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( JGOR_FLCF7_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'jgor_flcf7_review_notice_screens', array( $this, 'review_notice_screens' ) );
+	}
+
+	/**
+	 * Adds the settings screen to the screens the review notice is shown on.
+	 *
+	 * The screen ID equals the hook suffix add_submenu_page() returned. It
+	 * cannot be hard-coded: WordPress derives it from the translated menu
+	 * title of the parent ("contact_page_…", "formulare_page_…"), and the
+	 * parent itself varies (see parent_slug()). The filter runs on
+	 * "admin_notices", after add_menu() has stored the hook suffix.
+	 *
+	 * @param mixed $screens Screen IDs as passed by the filter.
+	 * @return string[]
+	 */
+	public function review_notice_screens( $screens ): array {
+		$list = array();
+
+		if ( is_array( $screens ) ) {
+			foreach ( $screens as $screen ) {
+				if ( is_string( $screen ) && '' !== $screen ) {
+					$list[] = $screen;
+				}
+			}
+		}
+
+		if ( '' !== $this->hook && ! in_array( $this->hook, $list, true ) ) {
+			$list[] = $this->hook;
+		}
+
+		return $list;
 	}
 
 	/**

@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: contact-form-7
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,10 +185,16 @@ The stylesheet is an enqueued file, so it loads under any policy. Values you cha
 
 == Changelog ==
 
+= 1.1.0 =
+* Adds a friendly, dismissible request for a review on WordPress.org, shown to administrators on the dashboard, the plugin list and the plugin's settings screen once the plugin has been active for 14 days and Contact Form 7 is active. Each administrator decides separately: rate, remind later or never show again. No data is sent.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a dismissible review request for administrators; no functional changes.
 
 = 1.0.0 =
 Initial release.

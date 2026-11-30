@@ -1,6 +1,6 @@
 # Floating Labels for CF7 – Konzept und Aufbau
 
-Version: 2.44 · Stand: 27.11.2026 · Plugin-Version: 1.0.0 (am 02.11.2026 bei WordPress.org eingereicht; warten auf das Review-Team, danach SVN und GlotPress; Stand im Repo seit Schritt 26 neuer als das eingereichte ZIP)
+Version: 2.45 · Stand: 30.11.2026 · Plugin-Version: 1.1.0 (1.0.0 seit 29.11.2026 im WordPress-Verzeichnis, SVN r3833330; deutsche Übersetzungen du und Sie seit 30.11.2026 in GlotPress freigegeben; 1.1.0 mit dem Bewertungshinweis im Repo vorbereitet, Release offen)
 
 ## 1. Zweck
 
@@ -68,7 +68,7 @@ floating-labels-for-cf7/
 ├── plugin/
 │   ├── floating-labels-for-cf7.php   Header, Konstanten, Laden der Module
 │   ├── readme.txt                    WP.org-Readme: Stable tag, Tested up to, FAQ, Changelog
-│   ├── uninstall.php                 löscht die Option und die Beispielseite (9.3)
+│   ├── uninstall.php                 löscht die Option, die Beispielseite (9.3) und die Daten des Bewertungshinweises (12)
 │   ├── includes/
 │   │   ├── class-jgor-flcf7-plugin.php    Bootstrap: CF7 vorhanden?, Hooks, Hinweis
 │   │   ├── class-jgor-flcf7-settings.php  Defaults, Lesen und Sanitize der Option, Filter
@@ -78,7 +78,8 @@ floating-labels-for-cf7/
 │   │   ├── class-jgor-flcf7-editor.php    Modul 5: Block-Seitenleiste (Editor-Script und Daten laden)
 │   │   ├── class-jgor-flcf7-placement-design.php  Modul 5, Server: Design je Platzierung (Block-Attribut, Shortcode-Attribut, style am Wrapper)
 │   │   ├── class-jgor-flcf7-samples.php   Modul 6: Beispielseite mit Formularen, Box und Nachfrage (9.3)
-│   │   └── class-jgor-flcf7-form-panel.php  Modul 7: Tab „Floating labels“ im CF7-Editor (9.4, Schritt 16)
+│   │   ├── class-jgor-flcf7-form-panel.php  Modul 7: Tab „Floating labels“ im CF7-Editor (9.4, Schritt 16)
+│   │   └── class-jgor-flcf7-review-notice.php  Bewertungshinweis, erzeugt aus `../_review-notice/` (Schritt 28); nie von Hand ändern
 │   ├── assets/css/floating-labels.css     Frontend (eine Datei, alle Varianten, Fokus-Effekte)
 │   ├── assets/css/admin.css               Einstellungsseite: Spalten der Feld-Gruppen (9)
 │   ├── assets/css/editor.css              Block-Editor: Farbzeilen der Design-Panels (10.1)
@@ -1329,6 +1330,12 @@ Klassendatei wird dafür geladen, sie hat keine Seiteneffekte), bei Multisite
 `delete_transient( 'jgor_flcf7_activated' )`. Keine Tabellen, keine
 Dateien.
 
+Seit 1.1.0 zusätzlich je Site `JGOR_FLCF7_Review_Notice::uninstall()`
+(Schritt 28): löscht die Option `jgor_flcf7_review_notice_installed` der
+Site und das netzwerkweite User-Meta `jgor_flcf7_review_notice`, dieses nur
+beim ersten Aufruf. Die Klassendatei wird dafür mit `file_exists()`-Prüfung
+geladen; sie hat keine Seiteneffekte.
+
 ## 13. Prüfung
 
 - `composer check` (PHPCS/WPCS, PHPStan Level 6 mit `stubs/cf7.php`) vor
@@ -2034,6 +2041,43 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
       beim Deinstallieren endgültig gelöscht, ohne Papierkorb (FAQ).
     - PHPCS, PHPStan, Plugin Check in beiden Modi und alle Prüfscripte
       (148/65/40/28/41/30, Editor-JS 113) ohne Befund.
+28. Freischaltung und Version 1.1.0 mit Bewertungshinweis (29. und
+    30.11.2026):
+    - Freischaltung durch WordPress.org; SVN-Upload am 29.11.2026 als
+      r3833330 „Initial release 1.0.0“ (trunk, tags/1.0.0, assets; Stand
+      Schritt 27). Arbeitskopie `svn/`, per `.gitignore` ausgeschlossen.
+    - GlotPress am 30.11.2026: Stable (211) und Stable Readme (82) in
+      de/default und de/formal importiert und freigegeben, Dateien unter
+      `glotpress/`. Die Readme-Originale führt GlotPress mit `&gt;` statt
+      `>` und mit `"` statt `&quot;`.
+    - Bewertungshinweis aus dem Modul `../_review-notice/` (Vorlage 1.1.0,
+      Konzept dort 1.12): Klassendatei
+      `includes/class-jgor-flcf7-review-notice.php` per
+      `install.sh … --kurz flcf7` erzeugt. Hinweis für Benutzer mit
+      `manage_options`, frühestens 14 Tage nach der Aktivierung, auf
+      Dashboard, Plugin-Liste und Einstellungsseite; drei Links (bewerten,
+      30 Tage vertagen, nie wieder), Status je Benutzer.
+    - Einbau: Ladeliste und `init()` in der Hauptdatei, `activate()` am Ende
+      von `jgor_flcf7_activate()`, `uninstall()` je Site (12).
+    - Bedingung `is_in_use` = `jgor_flcf7_is_in_use()`: Contact Form 7 ist
+      aktiv (`class_exists( 'WPCF7_ContactForm' )`), keine Datenbankabfrage.
+    - Screen der Einstellungsseite: `screens` bleibt leer, weil WordPress
+      die Screen-ID aus dem übersetzten Menütitel von Contact Form 7 bildet
+      (`contact_page_jgor-flcf7`, deutsch `formulare_page_jgor-flcf7`) und
+      das Elternmenü wechseln kann (9). `JGOR_FLCF7_Admin` ergänzt den
+      Rückgabewert von `add_submenu_page()` über den Filter
+      `jgor_flcf7_review_notice_screens` (`review_notice_screens()`).
+    - Abschalten: Filter `jgor_flcf7_review_notice_enabled` auf `false`;
+      Fristen über `jgor_flcf7_review_notice_days` und `_snooze_days`.
+    - readme: Changelog und Upgrade Notice 1.1.0, Stable tag 1.1.0; sechs
+      neue Texte in der `.pot` (217; „Unknown action.“ gab es schon in der
+      Beispielseite).
+    - Funktionstest des Moduls auf `floating-labels-for-cf7.gorres.local`
+      (`../_review-notice/tests/test-notice.js … --screen-url
+      'admin.php?page=jgor-flcf7'`): 27 Prüfungen ohne Befund.
+    - Offen: Release 1.1.0 (ZIP, SVN `trunk` und `tags/1.1.0`), danach die
+      sechs Texte und die neuen Readme-Zeilen in GlotPress nachziehen;
+      „Tested up to“ 7.2 ab 08.12.2026.
 
 ## 15. Offen
 
@@ -2134,3 +2178,4 @@ node --check plugin/assets/js/block-editor.js && node tests/verify-editor-js.mjs
 | 2.42 | 02.11.2026 | Schritt 25: bei WordPress.org eingereicht; Kopfzeile |
 | 2.43 | 27.11.2026 | Schritt 26: Befunde aus Code-Audit behoben: `script`, `style`, `svg` und `math` bleiben aus dem DOMDocument-Durchlauf heraus (7.6, `protect()`/`restore()`), `$` und `"` in Attributwerten des Shortcode-Blocks (10.1); Prüfzähler 146 und 104 (§3, §13); Kopfzeile |
 | 2.44 | 27.11.2026 | Schritt 27: vorhandenes `style`-Attribut am Wrapper bleibt erhalten, Formatprüfung der Design-Felder im Editor (`isValidDesignValue()`, 10.1), readme-FAQ zum endgültigen Löschen der Beispielseite; `.pot` 210, Prüfzähler 148 und 113 (§3, §13) |
+| 2.45 | 30.11.2026 | Schritt 28: Freischaltung und SVN-Upload 1.0.0 (r3833330), GlotPress du und Sie freigegeben; Version 1.1.0 mit Bewertungshinweis aus `_review-notice` (Vorlage 1.1.0): Klassendatei, Einbau in Hauptdatei, Aktivierung und `uninstall.php`, Bedingung „Contact Form 7 aktiv“, Screen-ID der Einstellungsseite über den Filter (§3, §12, §14); Kopfzeile |

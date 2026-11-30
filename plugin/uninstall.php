@@ -4,8 +4,10 @@
  *
  * Only executed when the plugin is deleted from the admin screen. The plugin
  * stores two options (the settings and the ids of the sample page and forms
- * of module 6) and one transient (the activation flag); no tables, cron
- * events or files. On multisite every site of the network is cleaned.
+ * of module 6) and one transient (the activation flag); the review notice
+ * adds one option per site (the activation date) and one user meta entry per
+ * administrator who answered it. No tables, cron events or files. On
+ * multisite every site of the network is cleaned.
  *
  * @package Floating_Labels_For_CF7
  */
@@ -15,6 +17,15 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 // Identity check of the sample posts (JGOR_FLCF7_Samples::is_sample_post()).
 // The class file only declares the class, nothing runs on load.
 require_once __DIR__ . '/includes/class-jgor-flcf7-samples.php';
+
+/*
+ * The review notice class knows its own option and user meta keys; the
+ * file_exists() check keeps a partial deployment from fataling the uninstall.
+ */
+$jgor_flcf7_review_notice_file = __DIR__ . '/includes/class-jgor-flcf7-review-notice.php';
+if ( file_exists( $jgor_flcf7_review_notice_file ) ) {
+	require_once $jgor_flcf7_review_notice_file;
+}
 
 /**
  * Removes the data of the current site.
@@ -44,6 +55,12 @@ function jgor_flcf7_uninstall_site() {
 	delete_option( 'jgor_flcf7_samples' );
 	delete_transient( 'jgor_flcf7_activated' );
 	delete_option( 'jgor_flcf7_settings' );
+
+	// Review notice: the activation date of this site; the network-wide user
+	// meta is removed by the first call and skipped by the following ones.
+	if ( class_exists( 'JGOR_FLCF7_Review_Notice' ) ) {
+		JGOR_FLCF7_Review_Notice::uninstall();
+	}
 }
 
 if ( is_multisite() ) {
