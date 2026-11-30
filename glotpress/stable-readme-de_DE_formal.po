@@ -1,0 +1,259 @@
+# Translation of Plugins - Floating Labels for CF7 - Stable Readme (latest release) in German (Formal)
+# This file is distributed under the same license as the Plugins - Floating Labels for CF7 - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-29 18:00+0000\n"
+"Last-Translator: Jörn Gorres <joern@gorres.com>\n"
+"Language-Team: Jörn Gorres <joern@gorres.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: de_DE_formal\n"
+"Project-Id-Version: Plugins - Floating Labels for CF7 - Stable Readme (latest release)\n"
+
+msgid "Floating Labels for CF7"
+msgstr "Floating Labels for CF7"
+
+msgid "Turns placeholders and labels of Contact Form 7 fields into floating labels. Pure CSS, no JavaScript."
+msgstr "Macht aus Platzhaltern und Beschriftungen der Felder von Contact Form 7 Floating Labels. Reines CSS, kein JavaScript."
+
+msgid "A floating label sits inside the empty field like a placeholder and moves to the top edge, smaller, as soon as the field is focused or filled. The label stays visible the whole time and is a real <code>&lt;label for&gt;</code> linked to the field, so screen readers and the browser's autofill know what the field is for."
+msgstr "Ein Floating Label steht wie ein Platzhalter im leeren Feld und rückt verkleinert an den oberen Rand, sobald das Feld den Fokus hat oder ausgefüllt ist. Die Beschriftung bleibt die ganze Zeit sichtbar und ist ein echtes <code>&lt;label for&gt;</code>, das mit dem Feld verknüpft ist. So erkennen Screenreader und das automatische Ausfüllen des Browsers, wofür das Feld da ist."
+
+msgid "Floating Labels for CF7 rebuilds the markup Contact Form 7 renders on the server and ships the stylesheet for it. Nothing in your forms has to change: the plugin recognises the default Contact Form 7 template (<code>&lt;label&gt; Your name [text* your-name] &lt;/label&gt;</code>) as well as fields with a <code>placeholder</code> option, and it leaves everything else exactly as Contact Form 7 renders it. Forms built with older Contact Form 7 versions, with loose text in front of the fields instead of labels or placeholders, get floating labels too once you switch on the option \"Text before the field\"."
+msgstr "Floating Labels for CF7 baut das Markup, das Contact Form 7 ausgibt, auf dem Server um und bringt das passende Stylesheet mit. An Ihren Formularen müssen Sie nichts ändern: Das Plugin erkennt das Standard-Template von Contact Form 7 (<code>&lt;label&gt; Your name [text* your-name] &lt;/label&gt;</code>) ebenso wie Felder mit der Option <code>placeholder</code> und lässt alles andere genau so, wie Contact Form 7 es ausgibt. Formulare aus älteren Versionen von Contact Form 7, mit losem Text vor den Feldern statt Beschriftungen oder Platzhaltern, erhalten ebenfalls Floating Labels, sobald Sie die Option „Text vor dem Feld“ einschalten."
+
+msgid "Features"
+msgstr "Funktionen"
+
+msgid "Works with existing forms: labels of the form template and placeholder options become floating labels automatically. Older templates with loose text in front of the fields (<code>&lt;p&gt;Your Name&lt;br /&gt;[text* your-name]&lt;/p&gt;</code>) are covered by the option \"Text before the field\"."
+msgstr "Funktioniert mit vorhandenen Formularen: Beschriftungen im Formular-Template und Platzhalter-Optionen werden automatisch zu Floating Labels. Ältere Templates mit losem Text vor den Feldern (<code>&lt;p&gt;Your Name&lt;br /&gt;[text* your-name]&lt;/p&gt;</code>) deckt die Option „Text vor dem Feld“ ab."
+
+msgid "Three variants: Outlined (label floats onto the border), Filled (tinted box) and Minimal (your theme styles the field, the label floats above it)."
+msgstr "Drei Varianten: Umrandet (die Beschriftung rückt auf den Rand), Gefüllt (getönte Fläche) und Minimal (Ihr Theme gestaltet das Feld, die Beschriftung rückt darüber)."
+
+msgid "Focus effects: a glow, a pulsing glow or a light running around the border of the focused field, in a colour of your choice. Pure CSS; visitors who prefer reduced motion see them without movement."
+msgstr "Fokuseffekte: ein Leuchten, ein pulsierendes Leuchten oder ein Licht, das um den Rand des fokussierten Felds läuft, in einer Farbe Ihrer Wahl. Reines CSS; Besucher, die reduzierte Bewegung bevorzugen, sehen sie ohne Bewegung."
+
+msgid "Pure CSS on the front end: focus, filled, autofill and error states come from CSS pseudo-classes. No JavaScript on your pages; the only inline styles are the design values you change (one short rule after the stylesheet, and a style attribute on forms with their own design values)."
+msgstr "Reines CSS im Frontend: Die Zustände für Fokus, ausgefüllt, automatisches Ausfüllen und Fehler kommen aus CSS-Pseudoklassen. Kein JavaScript auf Ihren Seiten; Inline-Styles gibt es nur für die Designwerte, die Sie ändern (eine kurze Regel nach dem Stylesheet und ein style-Attribut an Formularen mit eigenen Designwerten)."
+
+msgid "Accessible: every rebuilt field gets a real <code>&lt;label for&gt;</code> with a matching <code>id</code>; the placeholder is replaced so screen readers do not hear two names. Contact Form 7's <code>aria-*</code> attributes stay untouched."
+msgstr "Barrierearm: Jedes umgebaute Feld erhält ein echtes <code>&lt;label for&gt;</code> mit passender <code>id</code>; der Platzhalter wird ersetzt, damit Screenreader nicht zwei Namen vorlesen. Die <code>aria-*</code>-Attribute von Contact Form 7 bleiben unverändert."
+
+msgid "Clear error state: the label of an invalid field floats up in the error colour, Contact Form 7's message appears inside the field (no layout jump), and the submit button turns red with a text of your choice until the next attempt."
+msgstr "Klarer Fehlerzustand: Die Beschriftung eines ungültigen Felds rückt in der Fehlerfarbe nach oben, die Meldung von Contact Form 7 erscheint im Feld (ohne Sprung im Layout), und der Senden-Button wird bis zum nächsten Versuch rot und zeigt einen Text Ihrer Wahl."
+
+msgid "Control at every level: for the whole site, per form (a tab in the form editor), per placement (page) and per field."
+msgstr "Steuerung auf jeder Ebene: für die ganze Website, je Formular (ein Tab im Formular-Editor), je Einbindung (Seite) und je Feld."
+
+msgid "Block editor: the Contact Form 7 block, and a Shortcode block with the <code>[contact-form-7]</code> shortcode, get \"Floating labels\" panels in the sidebar: the placement settings, and colours, sizes, animation and focus effect for that placement only; no classes to type, and a reset button in every panel."
+msgstr "Block-Editor: Der Contact-Form-7-Block und ein Shortcode-Block mit dem Shortcode <code>[contact-form-7]</code> erhalten in der Seitenleiste Bedienfelder „Floating Labels“: die Einstellungen der Einbindung sowie Farben, Größen, Animation und Fokuseffekt nur für diese Einbindung; keine Klassen zum Eintippen und ein Button zum Zurücksetzen in jedem Bedienfeld."
+
+msgid "Design settings: colours with the WordPress colour picker, font size, padding, border, corner radius, the animation and the focus effect on the settings screen, or per placement in the block editor; every value is also a CSS custom property, so themes can set them too."
+msgstr "Design-Einstellungen: Farben mit dem Farbwähler von WordPress, Schriftgröße, Innenabstand, Rand, Eckenradius, die Animation und der Fokuseffekt auf der Einstellungsseite oder je Einbindung im Block-Editor; jeder Wert ist auch eine CSS-Variable, sodass Themes ihn ebenfalls setzen können."
+
+msgid "Sample page on request: a private page with forms that show every option, created and removed with one click on the settings screen."
+msgstr "Beispielseite auf Wunsch: eine private Seite mit Formularen, die jede Option zeigen, mit einem Klick auf der Einstellungsseite erstellt und wieder entfernt."
+
+msgid "Lightweight: one option, one stylesheet (on every page like the Contact Form 7 stylesheet, or only on pages with a form), no database tables, no cron, no external requests, no tracking."
+msgstr "Schlank: eine Option, ein Stylesheet (auf jeder Seite wie das Stylesheet von Contact Form 7 oder nur auf Seiten mit einem Formular), keine Datenbanktabellen, kein Cron, keine externen Anfragen, kein Tracking."
+
+msgid "Field types"
+msgstr "Feldtypen"
+
+msgid "Text, email, URL, telephone, number, date, textarea and select fields get floating labels. The label of a date field stays floated, because browsers show a format mask in the empty field. So does the label of a select, except while its blank option (<code>include_blank</code> or <code>first_as_label</code>) is selected: then the label rests in the field and the text of that option is hidden, so the label is the only hint. Checkboxes, radio buttons, selects with multiple choice, file uploads, quizzes and CAPTCHAs never get floating labels; they keep their original markup."
+msgstr "Felder für Text, E-Mail, URL, Telefon, Zahl und Datum sowie Textbereiche und Dropdown-Menüs erhalten Floating Labels. Die Beschriftung eines Datumsfelds bleibt oben, weil Browser im leeren Feld eine Formatmaske zeigen. Das gilt auch für die Beschriftung eines Dropdown-Menüs, außer solange seine leere Option (<code>include_blank</code> oder <code>first_as_label</code>) ausgewählt ist: Dann ruht die Beschriftung im Feld, und der Text dieser Option wird ausgeblendet, sodass die Beschriftung der einzige Hinweis ist. Checkboxen, Radiobuttons, Dropdown-Menüs mit Mehrfachauswahl, Datei-Uploads, Quiz-Felder und CAPTCHAs erhalten nie Floating Labels; sie behalten ihr ursprüngliches Markup."
+
+msgid "Per form"
+msgstr "Je Formular"
+
+msgid "Open the tab \"Floating labels\" in the editor of a form and pick the values: on or off, the label source, the variant, the focus effect, the required marker and, optionally, a limit on the field types. They are saved as these lines in the form's \"Additional Settings\" tab, which you can also write by hand:"
+msgstr "Öffnen Sie im Editor eines Formulars den Tab „Floating Labels“ und wählen Sie die Werte: an oder aus, die Quelle der Beschriftung, die Variante, den Fokuseffekt, die Markierung für Pflichtfelder und auf Wunsch eine Einschränkung der Feldtypen. Die Werte werden als diese Zeilen im Tab „Zusätzliche Einstellungen“ des Formulars gespeichert, die Sie auch von Hand schreiben können:"
+
+msgid "Per placement"
+msgstr "Je Einbindung"
+
+msgid "The same form can look different on different pages. Select the Contact Form 7 block, or a Shortcode block with the <code>[contact-form-7]</code> shortcode, and open the panel \"Floating labels\" in the block sidebar: it offers on/off, the label source, the variant, the focus effect and the required marker for this placement. The choice is stored as classes in the block's \"Class\" field (panel \"Form attributes\") or in the <code>html_class</code> attribute of the shortcode, which you can also write by hand:"
+msgstr "Dasselbe Formular kann auf verschiedenen Seiten unterschiedlich aussehen. Wählen Sie den Contact-Form-7-Block oder einen Shortcode-Block mit dem Shortcode <code>[contact-form-7]</code> aus und öffnen Sie in der Block-Seitenleiste das Bedienfeld „Floating Labels“: Es bietet für diese Einbindung an/aus, die Quelle der Beschriftung, die Variante, den Fokuseffekt und die Markierung für Pflichtfelder. Die Auswahl wird als Klassen im Feld „Klasse“ des Blocks (Bedienfeld „Formular-Attribute“) oder im Attribut <code>html_class</code> des Shortcodes gespeichert, das Sie auch von Hand schreiben können:"
+
+msgid "Example: <code>[contact-form-7 id=\"123\" html_class=\"jgor-flcf7-style-filled\"]</code>"
+msgstr "Beispiel: <code>[contact-form-7 id=\"123\" html_class=\"jgor-flcf7-style-filled\"]</code>"
+
+msgid "The panels \"Floating labels: colours\", \"Floating labels: sizes\", \"Floating labels: animation\" and \"Floating labels: focus effect\" below it set colours, sizes, the animation and the look of the focus effect for this placement only. Leave a control empty to keep the value of the settings screen; the reset button at the end of each panel clears its values, and \"Reset this placement\" in the panel \"Floating labels\" clears the choices and all design values of this placement. The values are stored with the block, or in the <code>jgor_flcf7_design</code> attribute of the shortcode, which you can also write by hand (property names as on the settings screen, without the prefix):"
+msgstr "Die Bedienfelder „Floating Labels: Farben“, „Floating Labels: Größen“, „Floating Labels: Animation“ und „Floating Labels: Fokuseffekt“ darunter legen Farben, Größen, die Animation und das Aussehen des Fokuseffekts nur für diese Einbindung fest. Lassen Sie ein Feld leer, um den Wert der Einstellungsseite zu behalten; der Button zum Zurücksetzen am Ende jedes Bedienfelds leert dessen Werte, und „Diese Einbindung zurücksetzen“ im Bedienfeld „Floating Labels“ entfernt die Auswahl und alle Designwerte dieser Einbindung. Die Werte werden mit dem Block gespeichert oder im Attribut <code>jgor_flcf7_design</code> des Shortcodes, das Sie auch von Hand schreiben können (Namen der Variablen wie auf der Einstellungsseite, ohne Präfix):"
+
+msgid "Per field"
+msgstr "Je Feld"
+
+msgid "Add the option <code>jgor_nofloat</code> to a form-tag, before any quoted value:"
+msgstr "Ergänzen Sie in einem Formular-Tag die Option <code>jgor_nofloat</code>, vor allen Werten in Anführungszeichen:"
+
+msgid "Colours and sizes"
+msgstr "Farben und Größen"
+
+msgid "Open Contact &gt; Floating Labels, section Design: colours for the label, the border, the field background and the submit button on errors (WordPress colour picker), the font size of the field and of the label, padding, border width, corner radius, the scale of the floated label, the duration of the animation, and the colour, size, width and duration of the focus effect. Leave a field empty to keep the default. Only the values you change are printed, as CSS custom properties on the <code>.wpcf7</code> wrapper, right after the stylesheet. For one placement only, use the panels in the block editor (see \"Per placement\"); those values are printed as a style attribute on the wrapper of that form."
+msgstr "Öffnen Sie Formulare > Floating Labels, Abschnitt „Design“: Farben für die Beschriftung, den Rand, den Feldhintergrund und den Senden-Button bei Fehlern (Farbwähler von WordPress), die Schriftgröße des Felds und der Beschriftung, Innenabstand, Randbreite, Eckenradius, die Skalierung der angehobenen Beschriftung, die Dauer der Animation sowie Farbe, Größe, Breite und Dauer des Fokuseffekts. Lassen Sie ein Feld leer, um den Standard zu behalten. Ausgegeben werden nur die Werte, die Sie ändern, als CSS-Variablen am Wrapper <code>.wpcf7</code>, direkt nach dem Stylesheet. Für eine einzelne Einbindung nutzen Sie die Bedienfelder im Block-Editor (siehe „Je Einbindung“); diese Werte werden als style-Attribut am Wrapper dieses Formulars ausgegeben."
+
+msgid "Themes can set the same properties in CSS, for example in Appearance &gt; Customize &gt; Additional CSS or a child theme:"
+msgstr "Themes können dieselben Variablen per CSS setzen, z. B. unter Design > Customizer > Zusätzliches CSS oder in einem Child-Theme:"
+
+msgid "To style one form only, replace <code>.wpcf7</code> with the id of its wrapper, for example <code>[id^=\"wpcf7-f123-\"]</code>. The settings screen shows the full list of properties with the values in effect."
+msgstr "Um nur ein Formular zu gestalten, ersetzen Sie <code>.wpcf7</code> durch die ID seines Wrappers, z. B. <code>[id^=&quot;wpcf7-f123-&quot;]</code>. Die Einstellungsseite zeigt die vollständige Liste der Variablen mit den wirksamen Werten."
+
+msgid "For developers"
+msgstr "Für Entwickler"
+
+msgid "<code>jgor_flcf7_settings</code>: fix settings in code; the settings screen shows them disabled."
+msgstr "<code>jgor_flcf7_settings</code>: Einstellungen im Code festlegen; die Einstellungsseite zeigt sie deaktiviert an."
+
+msgid "<code>jgor_flcf7_form_settings</code>: change the effective settings per rendering (mode, types, variant, focus effect, required marker)."
+msgstr "<code>jgor_flcf7_form_settings</code>: wirksame Einstellungen je Ausgabe ändern (Modus, Typen, Variante, Fokuseffekt, Markierung für Pflichtfelder)."
+
+msgid "<code>jgor_flcf7_enabled</code>: switch floating labels on or off per form."
+msgstr "<code>jgor_flcf7_enabled</code>: Floating Labels je Formular ein- oder ausschalten."
+
+msgid "<code>jgor_flcf7_label_text</code>: change the label text per field."
+msgstr "<code>jgor_flcf7_label_text</code>: Text der Beschriftung je Feld ändern."
+
+msgid "<code>jgor_flcf7_field_types</code>: extend the list of selectable field types."
+msgstr "<code>jgor_flcf7_field_types</code>: Liste der wählbaren Feldtypen erweitern."
+
+msgid "Requirements and privacy"
+msgstr "Voraussetzungen und Datenschutz"
+
+msgid "The plugin needs Contact Form 7 (5.0 or newer) and the PHP extension DOM, which is part of every standard PHP build. It stores one option in the WordPress database (a second one while the sample page exists), sends no data anywhere and loads nothing from third-party servers."
+msgstr "Das Plugin benötigt Contact Form 7 (5.0 oder neuer) und die PHP-Erweiterung DOM, die zu jeder Standardinstallation von PHP gehört. Es speichert eine Option in der WordPress-Datenbank (eine zweite, solange die Beispielseite vorhanden ist), sendet keine Daten und lädt nichts von fremden Servern."
+
+msgid "Contact Form 7 is a trademark of Rock Lobster, Inc. This plugin is an independent add-on and is not affiliated with or endorsed by Rock Lobster, Inc."
+msgstr "Contact Form 7 ist eine Marke von Rock Lobster, Inc. Dieses Plugin ist ein unabhängiges Add-on und steht in keiner Verbindung zu Rock Lobster, Inc., das es auch nicht unterstützt oder empfiehlt."
+
+msgid "Install and activate Contact Form 7."
+msgstr "Installieren und aktivieren Sie Contact Form 7."
+
+msgid "Upload the plugin folder to <code>wp-content/plugins/</code> or install the ZIP via Plugins &gt; Add New &gt; Upload Plugin."
+msgstr "Laden Sie den Plugin-Ordner nach <code>wp-content/plugins/</code> hoch oder installieren Sie die ZIP-Datei über Plugins > Neues Plugin hinzufügen > Plugin hochladen."
+
+msgid "Activate the plugin under Plugins."
+msgstr "Aktivieren Sie das Plugin unter Plugins."
+
+msgid "Open Contact &gt; Floating Labels to choose the variant, the focus effect, the field types, the text of the submit button on errors and, under Design, colours and sizes. These are the defaults for every form; forms (tab \"Floating labels\" in the form editor) and placements (block editor) can override them. The defaults work out of the box: every text-like field of every form gets a floating label, required fields an asterisk. Forms without labels and placeholders (older templates) need the option \"Text before the field\" under \"Label sources\"."
+msgstr "Öffnen Sie Formulare > Floating Labels, um die Variante, den Fokuseffekt, die Feldtypen, den Text des Senden-Buttons bei Fehlern und unter „Design“ Farben und Größen zu wählen. Das sind die Standardwerte für jedes Formular; Formulare (Tab „Floating Labels“ im Formular-Editor) und Einbindungen (Block-Editor) können sie überschreiben. Die Standardwerte funktionieren ohne weitere Einstellungen: Jedes textartige Feld jedes Formulars erhält ein Floating Label, Pflichtfelder ein Sternchen. Formulare ohne Beschriftungen und Platzhalter (ältere Templates) brauchen die Option „Text vor dem Feld“ unter „Quellen der Beschriftung“."
+
+msgid "Optional: create the sample page. Right after the activation a notice offers it; later, use the box \"Sample page\" at the top of Contact &gt; Floating Labels. The page \"Testpage Floating Labels for CF7\" is private, its forms \"FL Test ... - may be deleted\" send no mail, and the same box removes both again."
+msgstr "Optional: Erstellen Sie die Beispielseite. Direkt nach der Aktivierung bietet ein Hinweis sie an; später nutzen Sie die Box „Beispielseite“ oben unter Formulare > Floating Labels. Die Seite „Testseite Floating Labels for CF7“ ist privat, ihre Formulare „FL Test ... - may be deleted“ senden keine E-Mails, und dieselbe Box entfernt beides wieder."
+
+msgid "Is there a sample page to try the options?"
+msgstr "Gibt es eine Beispielseite zum Ausprobieren der Optionen?"
+
+msgid "Yes. After the activation a notice offers to create it; later, open Contact &gt; Floating Labels and use the box \"Sample page\" at the top. It creates a private page \"Testpage Floating Labels for CF7\" (only logged-in users who may read private pages see it) with the default form of Contact Form 7, a placeholder form, an old template, the variants and focus effects, a mixed form that shows the limits, date and select fields, a form switched off, and two placements with settings of their own. The forms are named \"FL Test ... - may be deleted\" and send no mail. The same box removes the page and the forms again; uninstalling the plugin removes them too. Both delete them permanently, without the trash, so keep a copy of a sample form you changed and want to keep, under a title of its own."
+msgstr "Ja. Nach der Aktivierung bietet ein Hinweis an, sie zu erstellen; später öffnen Sie Formulare > Floating Labels und nutzen die Box „Beispielseite“ oben. Die Box erstellt eine private Seite „Testseite Floating Labels for CF7“ (nur angemeldete Benutzer, die private Seiten lesen dürfen, sehen sie) mit dem Standardformular von Contact Form 7, einem Platzhalter-Formular, einem alten Template, den Varianten und Fokuseffekten, einem gemischten Formular, das die Grenzen zeigt, Datumsfeldern und Dropdown-Menüs, einem abgeschalteten Formular und zwei Einbindungen mit eigenen Einstellungen. Die Formulare heißen „FL Test ... - may be deleted“ und senden keine E-Mails. Dieselbe Box entfernt die Seite und die Formulare wieder; auch beim Deinstallieren des Plugins werden sie entfernt. In beiden Fällen werden sie endgültig gelöscht, ohne Papierkorb. Ein Beispielformular, das Sie geändert haben und behalten möchten, sollten Sie deshalb unter einem eigenen Titel kopieren."
+
+msgid "A field does not get a floating label. Why?"
+msgstr "Ein Feld erhält kein Floating Label. Warum?"
+
+msgid "Check these points in order: the field type is one of text, email, URL, telephone, number, date, textarea or select (without <code>multiple</code>) and ticked in the settings; the form-tag has no <code>jgor_nofloat</code> option; the form has no <code>jgor_floating_labels: off</code> line in its Additional Settings; the field has a label text, either a <code>&lt;label&gt;</code> that encloses the field or points at its <code>id</code>, or a <code>placeholder</code> option, or, with the option \"Text before the field\" switched on, loose text right in front of the field or in the paragraph just before it. Labels that contain more than one field or block-level HTML are left alone on purpose."
+msgstr "Prüfen Sie diese Punkte der Reihe nach: Der Feldtyp ist Text, E-Mail, URL, Telefon, Zahl, Datum, Textbereich oder Dropdown-Menü (ohne <code>multiple</code>) und in den Einstellungen angehakt; das Formular-Tag hat keine Option <code>jgor_nofloat</code>; das Formular hat keine Zeile <code>jgor_floating_labels: off</code> in seinen zusätzlichen Einstellungen; das Feld hat einen Text für die Beschriftung, also ein <code>&lt;label&gt;</code>, das das Feld umschließt oder auf seine <code>id</code> verweist, eine Option <code>placeholder</code> oder, bei eingeschalteter Option „Text vor dem Feld“, losen Text direkt vor dem Feld oder im Absatz unmittelbar davor. Beschriftungen, die mehr als ein Feld oder HTML auf Blockebene enthalten, bleiben absichtlich unverändert."
+
+msgid "My forms come from an older Contact Form 7 and have neither labels nor placeholders."
+msgstr "Meine Formulare stammen aus einer älteren Version von Contact Form 7 und haben weder Beschriftungen noch Platzhalter."
+
+msgid "The default template of Contact Form 7 before version 5.4 put the field name as loose text in front of the field: <code>&lt;p&gt;Your Name (required)&lt;br /&gt;[text* your-name]&lt;/p&gt;</code>. Switch on \"Text before the field\" under Contact &gt; Floating Labels, section \"Label sources\", or add <code>jgor_floating_labels: text</code> to the Additional Settings of that form, or choose \"Text before the field only\" in the block sidebar for one placement. The text right in front of the field, or the paragraph just before it, becomes the floating label; the stored form is not changed. It is a heuristic, which is why it is off by default: check the result, add <code>jgor_nofloat</code> to fields that should keep their text, and use the filter <code>jgor_flcf7_label_text</code> to strip additions such as \"(required)\" from the label."
+msgstr "Das Standard-Template von Contact Form 7 vor Version 5.4 setzte den Feldnamen als losen Text vor das Feld: <code>&lt;p&gt;Your Name (required)&lt;br /&gt;[text* your-name]&lt;/p&gt;</code>. Schalten Sie unter Formulare > Floating Labels, Abschnitt „Quellen der Beschriftung“, die Option „Text vor dem Feld“ ein, ergänzen Sie <code>jgor_floating_labels: text</code> in den zusätzlichen Einstellungen dieses Formulars oder wählen Sie für eine einzelne Einbindung in der Block-Seitenleiste „Nur Text vor dem Feld“. Der Text direkt vor dem Feld oder der Absatz unmittelbar davor wird zum Floating Label; das gespeicherte Formular bleibt unverändert. Das ist eine Heuristik und deshalb standardmäßig ausgeschaltet: Prüfen Sie das Ergebnis, ergänzen Sie <code>jgor_nofloat</code> bei Feldern, die ihren Text behalten sollen, und entfernen Sie mit dem Filter <code>jgor_flcf7_label_text</code> Zusätze wie „(required)“ aus der Beschriftung."
+
+msgid "How do I switch floating labels off for one form?"
+msgstr "Wie schalte ich Floating Labels für ein einzelnes Formular ab?"
+
+msgid "Open the tab \"Floating labels\" in the editor of that form and choose \"Off\", or add <code>jgor_floating_labels: off</code> to its \"Additional Settings\" tab. To switch them off for one page only, add the class <code>jgor-flcf7-off</code> to the \"Class\" field of the Contact Form 7 block or to the <code>html_class</code> attribute of the shortcode."
+msgstr "Öffnen Sie im Editor dieses Formulars den Tab „Floating Labels“ und wählen Sie „Aus“, oder ergänzen Sie <code>jgor_floating_labels: off</code> in seinem Tab „Zusätzliche Einstellungen“. Um sie nur auf einer Seite abzuschalten, ergänzen Sie die Klasse <code>jgor-flcf7-off</code> im Feld „Klasse“ des Contact-Form-7-Blocks oder im Attribut <code>html_class</code> des Shortcodes."
+
+msgid "Can one form use a different variant on one page?"
+msgstr "Kann ein Formular auf einer Seite eine andere Variante nutzen?"
+
+msgid "Yes. Add <code>jgor-flcf7-style-filled</code>, <code>jgor-flcf7-style-outlined</code> or <code>jgor-flcf7-style-minimal</code> to the \"Class\" field of the block or to <code>html_class</code> of the shortcode. Placement classes override the form's Additional Settings, which override the global settings."
+msgstr "Ja. Ergänzen Sie <code>jgor-flcf7-style-filled</code>, <code>jgor-flcf7-style-outlined</code> oder <code>jgor-flcf7-style-minimal</code> im Feld „Klasse“ des Blocks oder in <code>html_class</code> des Shortcodes. Klassen der Einbindung überschreiben die zusätzlichen Einstellungen des Formulars, und diese überschreiben die globalen Einstellungen."
+
+msgid "Can the focused field glow?"
+msgstr "Kann das fokussierte Feld leuchten?"
+
+msgid "Yes. Under Contact &gt; Floating Labels, section Appearance, choose the focus effect: a glow, a pulsing glow or a light running around the border. Colour, size, width and duration are set under Design (\"Glow and running light\"). Per form, add <code>jgor_floating_labels_effect: glow</code> (or <code>pulse</code>, <code>sweep</code>, <code>none</code>) to the Additional Settings; per placement, use the panel in the block sidebar or the class <code>jgor-flcf7-effect-glow</code>. The effects are pure CSS and respect <code>prefers-reduced-motion</code>: the pulse becomes a steady glow, the running light a steady ring."
+msgstr "Ja. Wählen Sie unter Formulare > Floating Labels, Abschnitt „Darstellung“, den Fokuseffekt: ein Leuchten, ein pulsierendes Leuchten oder ein Licht, das um den Rand läuft. Farbe, Größe, Breite und Dauer legen Sie unter „Design“ fest („Leuchten und Lauflicht“). Je Formular ergänzen Sie <code>jgor_floating_labels_effect: glow</code> (oder <code>pulse</code>, <code>sweep</code>, <code>none</code>) in den zusätzlichen Einstellungen; je Einbindung nutzen Sie das Bedienfeld in der Block-Seitenleiste oder die Klasse <code>jgor-flcf7-effect-glow</code>. Die Effekte sind reines CSS und berücksichtigen <code>prefers-reduced-motion</code>: Aus dem Pulsieren wird ein gleichmäßiges Leuchten, aus dem Lauflicht ein gleichmäßiger Ring."
+
+msgid "How do I change the colours?"
+msgstr "Wie ändere ich die Farben?"
+
+msgid "On the settings screen under Design: pick the colours with the colour picker, enter sizes with their unit (for example 0.9em or 12px) and leave a field empty to keep the default. For one page only, select the block and use the panels \"Floating labels: colours\", \"Floating labels: sizes\", \"Floating labels: animation\" and \"Floating labels: focus effect\" in the block sidebar. Themes can set the same CSS custom properties; the snippet on the screen shows the values in effect."
+msgstr "Auf der Einstellungsseite unter „Design“: Wählen Sie die Farben mit dem Farbwähler, geben Sie Größen mit ihrer Einheit ein (z. B. 0.9em oder 12px) und lassen Sie ein Feld leer, um den Standard zu behalten. Für eine einzelne Seite wählen Sie den Block aus und nutzen in der Block-Seitenleiste die Bedienfelder „Floating Labels: Farben“, „Floating Labels: Größen“, „Floating Labels: Animation“ und „Floating Labels: Fokuseffekt“. Themes können dieselben CSS-Variablen setzen; das Snippet auf der Einstellungsseite zeigt die wirksamen Werte."
+
+msgid "Does it work with the block editor?"
+msgstr "Funktioniert es mit dem Block-Editor?"
+
+msgid "Yes. The Contact Form 7 block, and a Shortcode block that holds the <code>[contact-form-7]</code> shortcode, get the panel \"Floating labels\" (placement settings) and the panels \"Floating labels: colours\", \"Floating labels: sizes\", \"Floating labels: animation\" and \"Floating labels: focus effect\" (design values for this placement) in the sidebar. The choices are stored as classes in the block's \"Class\" field (panel \"Form attributes\") or in the <code>html_class</code> attribute of the shortcode, the design values with the block or in the <code>jgor_flcf7_design</code> attribute of the shortcode, so the content stays valid without the plugin. Every panel ends with a reset button: \"Reset this placement\" removes the choices and the design values of this placement, the design panels reset their own values only."
+msgstr "Ja. Der Contact-Form-7-Block und ein Shortcode-Block mit dem Shortcode <code>[contact-form-7]</code> erhalten in der Seitenleiste das Bedienfeld „Floating Labels“ (Einstellungen der Einbindung) und die Bedienfelder „Floating Labels: Farben“, „Floating Labels: Größen“, „Floating Labels: Animation“ und „Floating Labels: Fokuseffekt“ (Designwerte für diese Einbindung). Die Auswahl wird als Klassen im Feld „Klasse“ des Blocks (Bedienfeld „Formular-Attribute“) oder im Attribut <code>html_class</code> des Shortcodes gespeichert, die Designwerte mit dem Block oder im Attribut <code>jgor_flcf7_design</code> des Shortcodes. So bleibt der Inhalt auch ohne das Plugin gültig. Jedes Bedienfeld endet mit einem Button zum Zurücksetzen: „Diese Einbindung zurücksetzen“ entfernt die Auswahl und die Designwerte dieser Einbindung, die Design-Bedienfelder setzen nur ihre eigenen Werte zurück."
+
+msgid "Does the plugin load JavaScript?"
+msgstr "Lädt das Plugin JavaScript?"
+
+msgid "Not on your pages. All front-end states are CSS. The plugin adds one stylesheet, loaded after the Contact Form 7 stylesheet and following its loading policy (<code>WPCF7_LOAD_CSS</code>, filter <code>wpcf7_load_css</code>). The only scripts are a small one for the block editor and the colour picker on the settings screen, both loaded in the admin only."
+msgstr "Nicht auf Ihren Seiten. Alle Zustände im Frontend sind CSS. Das Plugin ergänzt ein Stylesheet, das nach dem Stylesheet von Contact Form 7 geladen wird und dessen Ladeweise folgt (<code>WPCF7_LOAD_CSS</code>, Filter <code>wpcf7_load_css</code>). Die einzigen Scripte sind ein kleines für den Block-Editor und der Farbwähler auf der Einstellungsseite, beide nur im Backend geladen."
+
+msgid "Why is the stylesheet loaded on every page?"
+msgstr "Warum wird das Stylesheet auf jeder Seite geladen?"
+
+msgid "Because Contact Form 7 loads its own stylesheet on every page, and the plugin follows that policy by default. Tick \"Only on pages with a form\" under Contact &gt; Floating Labels, section Appearance, row \"Stylesheet\", to load it only on single posts and pages whose content holds the Contact Form 7 block or shortcode. A form rendered somewhere else, for example in a widget, a template part or on an archive page, still gets the stylesheet: the plugin adds it when it rebuilds the form, so it is printed late, in the footer, and the form may show unstyled for a moment. If Contact Form 7 does not load CSS at all (<code>WPCF7_LOAD_CSS</code> false), the plugin loads none either."
+msgstr "Weil Contact Form 7 sein eigenes Stylesheet auf jeder Seite lädt und das Plugin dieser Ladeweise standardmäßig folgt. Setzen Sie unter Formulare > Floating Labels, Abschnitt „Darstellung“, Zeile „Stylesheet“, das Häkchen bei „Nur auf Seiten mit einem Formular“, um es nur auf Einzelbeiträgen und Seiten zu laden, deren Inhalt den Block oder den Shortcode von Contact Form 7 enthält. Ein Formular an anderer Stelle, z. B. in einem Widget, einem Template-Teil oder auf einer Archivseite, erhält das Stylesheet trotzdem: Das Plugin ergänzt es beim Umbau des Formulars, daher wird es spät im Footer ausgegeben, und das Formular kann kurz ungestaltet erscheinen. Lädt Contact Form 7 überhaupt kein CSS (<code>WPCF7_LOAD_CSS</code> false), lädt auch das Plugin keines."
+
+msgid "What happens on validation errors?"
+msgstr "Was passiert bei Validierungsfehlern?"
+
+msgid "Contact Form 7 marks the field; the label floats up and turns red together with the border, and the validation message appears inside the field, where the label rested, so the page does not jump. The submit button turns red and shows the text from the settings (\"Please check the highlighted fields\" by default; leave it empty to change only the colour) until the form is sent again."
+msgstr "Contact Form 7 markiert das Feld; die Beschriftung rückt nach oben und wird zusammen mit dem Rand rot, und die Fehlermeldung erscheint im Feld, dort, wo die Beschriftung geruht hat, sodass die Seite nicht springt. Der Senden-Button wird rot und zeigt den Text aus den Einstellungen (standardmäßig „Bitte prüfen Sie die markierten Felder“; leer lassen, um nur die Farbe zu ändern), bis das Formular erneut gesendet wird."
+
+msgid "Why does the label of a textarea sit on the first line?"
+msgstr "Warum steht die Beschriftung eines Textbereichs auf der ersten Zeile?"
+
+msgid "So that it does not jump when Contact Form 7 appends its validation message to the field wrapper. Floated labels move to the top edge like for every other field."
+msgstr "Damit sie nicht springt, wenn Contact Form 7 seine Fehlermeldung an den Wrapper des Felds anhängt. Angehobene Beschriftungen rücken wie bei jedem anderen Feld an den oberen Rand."
+
+msgid "Which field types are not supported?"
+msgstr "Welche Feldtypen werden nicht unterstützt?"
+
+msgid "Checkboxes, radio buttons, acceptance, quiz, file, range and CAPTCHA fields, and selects with multiple choice, never get floating labels. Date fields and single selects are supported: their label stays floated, because a date field shows a format mask and a select always shows a value. A select with a blank option (<code>include_blank</code> or <code>first_as_label</code>) rests its label in the field until a choice is made; in placeholder mode the text of a <code>first_as_label</code> option serves as the label."
+msgstr "Checkboxen, Radiobuttons, Felder für Zustimmung, Quiz, Datei, Bereich und CAPTCHA sowie Dropdown-Menüs mit Mehrfachauswahl erhalten nie Floating Labels. Datumsfelder und Dropdown-Menüs mit Einfachauswahl werden unterstützt: Deren Beschriftung bleibt oben, weil ein Datumsfeld eine Formatmaske und ein Dropdown-Menü immer einen Wert zeigt. Bei einem Dropdown-Menü mit leerer Option (<code>include_blank</code> oder <code>first_as_label</code>) ruht die Beschriftung im Feld, bis eine Auswahl getroffen ist; im Modus „Platzhalter“ dient der Text einer Option <code>first_as_label</code> als Beschriftung."
+
+msgid "Is the plugin accessible?"
+msgstr "Ist das Plugin barrierearm?"
+
+msgid "Every rebuilt field keeps or gets an <code>id</code> and a real <code>&lt;label for&gt;</code> pointing at it. The visible placeholder is replaced by a single space, so screen readers read one name only. Contact Form 7's <code>aria-required</code>, <code>aria-invalid</code> and <code>aria-describedby</code> attributes are preserved, and the stylesheet respects <code>prefers-reduced-motion</code> for the label transitions and the focus effects."
+msgstr "Jedes umgebaute Feld behält oder erhält eine <code>id</code> und ein echtes <code>&lt;label for&gt;</code>, das darauf verweist. Der sichtbare Platzhalter wird durch ein einzelnes Leerzeichen ersetzt, sodass Screenreader nur einen Namen vorlesen. Die Attribute <code>aria-required</code>, <code>aria-invalid</code> und <code>aria-describedby</code> von Contact Form 7 bleiben erhalten, und das Stylesheet berücksichtigt <code>prefers-reduced-motion</code> bei den Übergängen der Beschriftung und den Fokuseffekten."
+
+msgid "Does the plugin work with a strict Content Security Policy?"
+msgstr "Funktioniert das Plugin mit einer strengen Content Security Policy?"
+
+msgid "The stylesheet is an enqueued file, so it loads under any policy. Values you change under Design, and design values of a placement, are printed inline: as a small <code>&lt;style&gt;</code> rule after the stylesheet and as a <code>style</code> attribute on the form wrapper. A policy whose <code>style-src</code> has no <code>'unsafe-inline'</code> drops both, and the defaults of the stylesheet apply. To keep custom values under such a policy, leave the design fields empty and set the custom properties in your theme's stylesheet instead; the section \"CSS for themes\" on the settings screen shows the snippet."
+msgstr "Das Stylesheet ist eine regulär eingebundene Datei und lädt deshalb unter jeder Policy. Werte, die Sie unter „Design“ ändern, und Designwerte einer Einbindung werden inline ausgegeben: als kleine <code>&lt;style&gt;</code>-Regel nach dem Stylesheet und als <code>style</code>-Attribut am Wrapper des Formulars. Eine Policy, deren <code>style-src</code> kein <code>'unsafe-inline'</code> enthält, verwirft beides, und es gelten die Standardwerte des Stylesheets. Um eigene Werte unter einer solchen Policy zu behalten, lassen Sie die Design-Felder leer und setzen die CSS-Variablen stattdessen im Stylesheet Ihres Themes; der Abschnitt „CSS für Themes“ auf der Einstellungsseite zeigt das Snippet."
+
+msgid "Outlined variant: labels at rest and floated, with a focused field."
+msgstr "Variante „Umrandet“: Beschriftungen in Ruhe und angehoben, mit einem fokussierten Feld."
+
+msgid "Filled variant."
+msgstr "Variante „Gefüllt“."
+
+msgid "Minimal variant with the theme's own field styling."
+msgstr "Variante „Minimal“ mit der eigenen Feldgestaltung des Themes."
+
+msgid "Validation error: label and border in the error colour, the message inside the field, the submit button in the error colour."
+msgstr "Validierungsfehler: Beschriftung und Rand in der Fehlerfarbe, die Meldung im Feld, der Senden-Button in der Fehlerfarbe."
+
+msgid "Settings screen under Contact &gt; Floating Labels."
+msgstr "Einstellungsseite unter Formulare > Floating Labels."
+
+msgid "The panels \"Floating labels\" in the sidebar of the Contact Form 7 block (also shown for a Shortcode block with the shortcode)."
+msgstr "Die Bedienfelder „Floating Labels“ in der Seitenleiste des Contact-Form-7-Blocks (auch bei einem Shortcode-Block mit dem Shortcode)."
+
+msgid "The tab \"Floating labels\" in the Contact Form 7 form editor: choices for this form, saved as lines in its Additional Settings."
+msgstr "Der Tab „Floating Labels“ im Formular-Editor von Contact Form 7: Auswahl für dieses Formular, gespeichert als Zeilen in seinen zusätzlichen Einstellungen."
+
+msgid "Initial release."
+msgstr "Erste Veröffentlichung."

@@ -1,0 +1,924 @@
+# Translation of Plugins - Floating Labels for CF7 - Stable (latest release) in German
+# This file is distributed under the same license as the Plugins - Floating Labels for CF7 - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-11-29 18:00+0000\n"
+"Last-Translator: Jörn Gorres <joern@gorres.com>\n"
+"Language-Team: Jörn Gorres <joern@gorres.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: de_DE\n"
+"Project-Id-Version: Plugins - Floating Labels for CF7 - Stable (latest release)\n"
+
+#. Plugin Name of the plugin
+#: floating-labels-for-cf7.php
+#: includes/class-jgor-flcf7-admin.php:159
+#: includes/class-jgor-flcf7-admin.php:455
+#: includes/class-jgor-flcf7-samples.php:364
+msgid "Floating Labels for CF7"
+msgstr "Floating Labels for CF7"
+
+#. Plugin URI of the plugin
+#: floating-labels-for-cf7.php
+msgid "https://github.com/jgorres/floating-labels-for-cf7-plugin"
+msgstr "https://github.com/jgorres/floating-labels-for-cf7-plugin"
+
+#. Description of the plugin
+#: floating-labels-for-cf7.php
+msgid "Turns placeholders and labels of Contact Form 7 fields into floating labels. Pure CSS, no JavaScript."
+msgstr "Macht aus Platzhaltern und Beschriftungen der Felder von Contact Form 7 Floating Labels. Reines CSS, kein JavaScript."
+
+#. Author of the plugin
+#: floating-labels-for-cf7.php
+msgid "Jörn Gorres"
+msgstr "Jörn Gorres"
+
+#. Author URI of the plugin
+#: floating-labels-for-cf7.php
+msgid "https://joern.gorres.com"
+msgstr "https://joern.gorres.com"
+
+#. translators: %s: required PHP version
+#, php-format
+#: floating-labels-for-cf7.php:99
+msgid "This plugin requires PHP %s or newer."
+msgstr "Dieses Plugin erfordert PHP %s oder neuer."
+
+#: floating-labels-for-cf7.php:103
+msgid "Plugin activation stopped"
+msgstr "Plugin-Aktivierung abgebrochen"
+
+#: includes/class-jgor-flcf7-admin.php:160
+#: includes/class-jgor-flcf7-form-panel.php:165
+msgid "Floating Labels"
+msgstr "Floating Labels"
+
+#: includes/class-jgor-flcf7-admin.php:216
+msgid "Overview"
+msgstr "Übersicht"
+
+#: includes/class-jgor-flcf7-admin.php:223
+msgid "Per form and placement"
+msgstr "Je Formular und Einbindung"
+
+#: includes/class-jgor-flcf7-admin.php:230
+#: includes/class-jgor-flcf7-admin.php:405
+msgid "Design"
+msgstr "Design"
+
+#: includes/class-jgor-flcf7-admin.php:243
+msgid "A floating label sits inside the empty field like a placeholder and moves to the top edge, smaller, as soon as the field is focused or filled. The plugin rebuilds the markup Contact Form 7 renders and ships the stylesheet; your pages need no JavaScript for it."
+msgstr "Ein Floating Label steht wie ein Platzhalter im leeren Feld und rückt verkleinert an den oberen Rand, sobald das Feld den Fokus hat oder ausgefüllt ist. Das Plugin baut das Markup um, das Contact Form 7 ausgibt, und bringt das Stylesheet mit; deine Seiten brauchen dafür kein JavaScript."
+
+#: includes/class-jgor-flcf7-admin.php:244
+msgid "Text, email, URL, telephone, number, date, textarea and select fields get floating labels. The label of a date field stays floated, because browsers show a format mask in the empty field; the label of a select stays floated too, except while its blank option is selected. Checkboxes, radio buttons, selects with multiple choice, file uploads, quizzes and CAPTCHAs keep their original markup."
+msgstr "Felder für Text, E-Mail, URL, Telefon, Zahl und Datum sowie Textbereiche und Dropdown-Menüs erhalten Floating Labels. Die Beschriftung eines Datumsfelds bleibt oben, weil Browser im leeren Feld eine Formatmaske zeigen; auch die Beschriftung eines Dropdown-Menüs bleibt oben, außer solange seine leere Option ausgewählt ist. Checkboxen, Radiobuttons, Dropdown-Menüs mit Mehrfachauswahl, Datei-Uploads, Quiz-Felder und CAPTCHAs behalten ihr ursprüngliches Markup."
+
+#: includes/class-jgor-flcf7-admin.php:245
+msgid "The label text comes from the form template (a <label> that encloses the field or points at its id) or from the placeholder option of the form-tag. A label in the template wins over a placeholder. With the option \"Text before the field\", loose text in front of the field, or in the paragraph just before it, is used when there is neither; that covers the default template of Contact Form 7 before version 5.4."
+msgstr "Der Text der Beschriftung stammt aus dem Formular-Template (ein <label>, das das Feld umschließt oder auf dessen ID verweist) oder aus der Option placeholder des Formular-Tags. Eine Beschriftung im Template hat Vorrang vor einem Platzhalter. Mit der Option „Text vor dem Feld“ wird loser Text vor dem Feld oder im Absatz direkt davor verwendet, wenn beides fehlt; das deckt das Standard-Template von Contact Form 7 vor Version 5.4 ab."
+
+#: includes/class-jgor-flcf7-admin.php:246
+msgid "Fields the plugin does not recognise are left exactly as Contact Form 7 renders them."
+msgstr "Felder, die das Plugin nicht erkennt, bleiben genau so, wie Contact Form 7 sie ausgibt."
+
+#: includes/class-jgor-flcf7-admin.php:247
+msgid "The stylesheet follows the loading policy of Contact Form 7, which loads it on every page. Tick \"Only on pages with a form\" under \"Stylesheet\" to load it on single posts and pages with a form only; a form rendered elsewhere still gets it, late in the footer."
+msgstr "Das Stylesheet folgt der Ladeweise von Contact Form 7, das es auf jeder Seite lädt. Setze unter „Stylesheet“ das Häkchen bei „Nur auf Seiten mit einem Formular“, um es nur auf Einzelbeiträgen und Seiten mit einem Formular zu laden; ein Formular an anderer Stelle erhält es trotzdem, spät im Footer der Seite."
+
+#: includes/class-jgor-flcf7-admin.php:248
+msgid "The box \"Sample page\" at the top of this screen creates a private page with forms that show the options, and removes it again together with its forms."
+msgstr "Die Box „Beispielseite“ oben auf dieser Einstellungsseite erstellt eine private Seite mit Formularen, die die Optionen zeigen, und entfernt sie samt ihren Formularen wieder."
+
+#: includes/class-jgor-flcf7-admin.php:257
+msgid "The settings of this screen apply to every form. Override them per form, per placement or per field; later layers win."
+msgstr "Die Einstellungen auf dieser Seite gelten für jedes Formular. Überschreibe sie je Formular, je Einbindung oder je Feld; die spätere Ebene hat Vorrang."
+
+#: includes/class-jgor-flcf7-admin.php:258
+#: includes/class-jgor-flcf7-admin.php:887
+msgid "Per form"
+msgstr "Je Formular"
+
+#: includes/class-jgor-flcf7-admin.php:258
+#: includes/class-jgor-flcf7-admin.php:888
+msgid "Open the tab \"Floating labels\" in the editor of the form and pick the values; they are saved as these lines in the \"Additional Settings\" tab, which you can also write by hand:"
+msgstr "Öffne im Editor des Formulars den Tab „Floating Labels“ und wähle die Werte; sie werden als diese Zeilen im Tab „Zusätzliche Einstellungen“ gespeichert, die du auch von Hand schreiben kannst:"
+
+#: includes/class-jgor-flcf7-admin.php:260
+#: includes/class-jgor-flcf7-admin.php:891
+msgid "Per placement"
+msgstr "Je Einbindung"
+
+#: includes/class-jgor-flcf7-admin.php:262
+#: includes/class-jgor-flcf7-admin.php:895
+msgid "Per field"
+msgstr "Je Feld"
+
+#: includes/class-jgor-flcf7-admin.php:262
+#: includes/class-jgor-flcf7-admin.php:896
+msgid "Add the option jgor_nofloat to the form-tag, before any quoted value:"
+msgstr "Ergänze im Formular-Tag die Option jgor_nofloat, vor allen Werten in Anführungszeichen:"
+
+#: includes/class-jgor-flcf7-admin.php:272
+msgid "Colours, sizes, timing and the look of the focus effect are set in the section \"Design\" of this screen. Leave a field empty to keep the default; only the values you change are printed, as CSS custom properties on the .wpcf7 wrapper, right after the stylesheet."
+msgstr "Farben, Größen, Zeiten und das Aussehen des Fokuseffekts legst du im Abschnitt „Design“ dieser Seite fest. Lass ein Feld leer, um den Standard zu behalten; ausgegeben werden nur die Werte, die du änderst, als CSS-Variablen am Wrapper .wpcf7, direkt nach dem Stylesheet."
+
+#: includes/class-jgor-flcf7-admin.php:273
+msgid "Themes can set the same properties in CSS, for example in Appearance > Customize > Additional CSS or a child theme. The snippet shows every property with the value in effect:"
+msgstr "Themes können dieselben Variablen per CSS setzen, z. B. unter Design > Customizer > Zusätzliches CSS oder in einem Child-Theme. Das Snippet zeigt jede Variable mit dem wirksamen Wert:"
+
+#: includes/class-jgor-flcf7-admin.php:275
+msgid "To style one form only, replace .wpcf7 with the id of its wrapper, for example [id^=\"wpcf7-f123-\"], or with a class you add through the html_class attribute."
+msgstr "Um nur ein Formular zu gestalten, ersetze .wpcf7 durch die ID seines Wrappers, z. B. [id^=\"wpcf7-f123-\"], oder durch eine Klasse, die du über das Attribut html_class ergänzt."
+
+#: includes/class-jgor-flcf7-admin.php:284
+msgid "For more information:"
+msgstr "Weitere Informationen:"
+
+#: includes/class-jgor-flcf7-admin.php:285
+msgid "Plugin page and source code"
+msgstr "Plugin-Seite und Quellcode"
+
+#: includes/class-jgor-flcf7-admin.php:286
+msgid "Contact Form 7: Additional Settings"
+msgstr "Contact Form 7: Zusätzliche Einstellungen (engl.)"
+
+#: includes/class-jgor-flcf7-admin.php:287
+msgid "Contact Form 7: form-tag options"
+msgstr "Contact Form 7: Optionen für Formular-Tags (engl.)"
+
+#: includes/class-jgor-flcf7-admin.php:296
+msgid "Select the Contact Form 7 block, or a Shortcode block with the [contact-form-7] shortcode, and open the panel \"Floating labels\" in the block sidebar. It stores the choice as classes in the \"Class\" field of the block (panel \"Form attributes\") or in the html_class attribute of the shortcode, so one form can look different on different pages. A reset button at the end of each panel takes the placement back to the settings of the site and of the form. The panels \"Floating labels: colours\", \"Floating labels: sizes\", \"Floating labels: animation\" and \"Floating labels: focus effect\" below it hold design values for this placement only, stored with the block or in the jgor_flcf7_design attribute of the shortcode:"
+msgstr "Wähle den Contact-Form-7-Block oder einen Shortcode-Block mit dem Shortcode [contact-form-7] aus und öffne in der Block-Seitenleiste das Bedienfeld „Floating Labels“. Es speichert die Auswahl als Klassen im Feld „Klasse“ des Blocks (Bedienfeld „Formular-Attribute“) oder im Attribut html_class des Shortcodes, sodass ein Formular auf verschiedenen Seiten unterschiedlich aussehen kann. Ein Button zum Zurücksetzen am Ende jedes Bedienfelds stellt die Einbindung wieder auf die Einstellungen der Website und des Formulars. Die Bedienfelder „Floating Labels: Farben“, „Floating Labels: Größen“, „Floating Labels: Animation“ und „Floating Labels: Fokuseffekt“ darunter enthalten Designwerte nur für diese Einbindung, gespeichert mit dem Block oder im Attribut jgor_flcf7_design des Shortcodes:"
+
+#: includes/class-jgor-flcf7-admin.php:376
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-jgor-flcf7-admin.php:390
+msgid "Label sources"
+msgstr "Quellen der Beschriftung"
+
+#: includes/class-jgor-flcf7-admin.php:391
+msgid "Form template labels"
+msgstr "Beschriftungen im Formular-Template"
+
+#: includes/class-jgor-flcf7-admin.php:392
+#: includes/class-jgor-flcf7-samples.php:541
+msgid "Placeholders"
+msgstr "Platzhalter"
+
+#: includes/class-jgor-flcf7-admin.php:393
+msgid "Text before the field"
+msgstr "Text vor dem Feld"
+
+#: includes/class-jgor-flcf7-admin.php:395
+#: includes/class-jgor-flcf7-form-panel.php:226
+msgid "Field types"
+msgstr "Feldtypen"
+
+#: includes/class-jgor-flcf7-admin.php:396
+#: includes/class-jgor-flcf7-admin.php:682
+msgid "Fields with floating labels"
+msgstr "Felder mit Floating Labels"
+
+#: includes/class-jgor-flcf7-admin.php:398
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: includes/class-jgor-flcf7-admin.php:399
+#: includes/class-jgor-flcf7-admin.php:708
+#: includes/class-jgor-flcf7-form-panel.php:190
+#: assets/js/block-editor.js:215
+msgid "Variant"
+msgstr "Variante"
+
+#: includes/class-jgor-flcf7-admin.php:400
+#: includes/class-jgor-flcf7-admin.php:736
+#: includes/class-jgor-flcf7-form-panel.php:200
+#: assets/js/block-editor.js:225
+msgid "Focus effect"
+msgstr "Fokuseffekt"
+
+#: includes/class-jgor-flcf7-admin.php:401
+msgid "Stylesheet"
+msgstr "Stylesheet"
+
+#: includes/class-jgor-flcf7-admin.php:402
+#: assets/js/block-editor.js:236
+msgid "Required fields"
+msgstr "Pflichtfelder"
+
+#: includes/class-jgor-flcf7-admin.php:403
+#: includes/class-jgor-flcf7-admin.php:960
+msgid "Submit button on errors"
+msgstr "Senden-Button bei Fehlern"
+
+#: includes/class-jgor-flcf7-admin.php:406
+#: includes/class-jgor-flcf7-admin.php:930
+msgid "Colours"
+msgstr "Farben"
+
+#: includes/class-jgor-flcf7-admin.php:407
+#: includes/class-jgor-flcf7-admin.php:932
+msgid "Sizes"
+msgstr "Größen"
+
+#: includes/class-jgor-flcf7-admin.php:408
+#: includes/class-jgor-flcf7-admin.php:934
+msgid "Floated label and animation"
+msgstr "Angehobene Beschriftung und Animation"
+
+#: includes/class-jgor-flcf7-admin.php:409
+#: includes/class-jgor-flcf7-admin.php:936
+msgid "Glow and running light"
+msgstr "Leuchten und Lauflicht"
+
+#: includes/class-jgor-flcf7-admin.php:410
+msgid "CSS for themes"
+msgstr "CSS für Themes"
+
+#: includes/class-jgor-flcf7-admin.php:412
+msgid "Per form, per placement, per field"
+msgstr "Je Formular, je Einbindung, je Feld"
+
+#: includes/class-jgor-flcf7-admin.php:437
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Du bist leider nicht berechtigt, auf diese Seite zuzugreifen."
+
+#: includes/class-jgor-flcf7-admin.php:444
+msgid "Settings saved."
+msgstr "Die Einstellungen wurden gespeichert."
+
+#: includes/class-jgor-flcf7-admin.php:457
+msgid "These are the defaults for every Contact Form 7 form on this site. Override them per form in the tab \"Floating labels\" of the form editor (or in its \"Additional Settings\" tab), or per placement in the block editor: select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels \"Floating labels\" in the block sidebar. The section \"Per form, per placement, per field\" at the end of this screen has the details."
+msgstr "Dies sind die Standardwerte für jedes Formular von Contact Form 7 auf dieser Website. Überschreibe sie je Formular im Tab „Floating Labels“ des Formular-Editors (oder in dessen Tab „Zusätzliche Einstellungen“) oder je Einbindung im Block-Editor: Wähle den Contact-Form-7-Block (oder einen Shortcode-Block mit dem Shortcode des Formulars) aus und öffne in der Block-Seitenleiste die Bedienfelder „Floating Labels“. Einzelheiten stehen im Abschnitt „Je Formular, je Einbindung, je Feld“ am Ende dieser Seite."
+
+#: includes/class-jgor-flcf7-admin.php:468
+msgid "Some settings are fixed in code through the filter jgor_flcf7_settings. They are shown disabled."
+msgstr "Einige Einstellungen sind im Code über den Filter jgor_flcf7_settings festgelegt und werden deaktiviert angezeigt."
+
+#: includes/class-jgor-flcf7-admin.php:490
+msgid "Sample page and forms created."
+msgstr "Die Beispielseite und die Formulare wurden erstellt."
+
+#: includes/class-jgor-flcf7-admin.php:491
+msgid "Sample page and forms removed."
+msgstr "Die Beispielseite und die Formulare wurden entfernt."
+
+#: includes/class-jgor-flcf7-admin.php:492
+msgid "The sample page already exists."
+msgstr "Die Beispielseite ist bereits vorhanden."
+
+#: includes/class-jgor-flcf7-admin.php:493
+msgid "There is no sample page to remove."
+msgstr "Es gibt keine Beispielseite, die entfernt werden kann."
+
+#: includes/class-jgor-flcf7-admin.php:494
+msgid "Contact Form 7 is not active, so the sample forms cannot be created."
+msgstr "Contact Form 7 ist nicht aktiv, daher können die Beispielformulare nicht erstellt werden."
+
+#: includes/class-jgor-flcf7-admin.php:495
+msgid "The sample page could not be created. Check that you may create pages and contact forms."
+msgstr "Die Beispielseite konnte nicht erstellt werden. Prüfe, ob du Seiten und Kontaktformulare erstellen darfst."
+
+#: includes/class-jgor-flcf7-admin.php:509
+msgid "Where the text of a floating label comes from. All sources can be active: a label in the form template wins over a placeholder, and loose text is used only when there is neither."
+msgstr "Woher der Text eines Floating Labels stammt. Alle Quellen können aktiv sein: Eine Beschriftung im Formular-Template hat Vorrang vor einem Platzhalter, und loser Text wird nur verwendet, wenn beides fehlt."
+
+#: includes/class-jgor-flcf7-admin.php:518
+msgid "Only fields of these Contact Form 7 types get a floating label. The label of a date field stays floated (browsers show a format mask), and so does the label of a select, except while its blank option is selected. Checkboxes, radio buttons, selects with multiple choice, files and quizzes never get one."
+msgstr "Nur Felder dieser Typen von Contact Form 7 erhalten ein Floating Label. Die Beschriftung eines Datumsfelds bleibt oben (Browser zeigen eine Formatmaske), ebenso die eines Dropdown-Menüs, außer solange seine leere Option ausgewählt ist. Checkboxen, Radiobuttons, Dropdown-Menüs mit Mehrfachauswahl, Datei- und Quiz-Felder erhalten nie eines."
+
+#: includes/class-jgor-flcf7-admin.php:527
+msgid "Colours, sizes and timing of the fields. Leave a field empty to keep the default; only the values you change are printed, as CSS custom properties on the .wpcf7 wrapper, right after the stylesheet."
+msgstr "Farben, Größen und Zeiten der Felder. Lass ein Feld leer, um den Standard zu behalten; ausgegeben werden nur die Werte, die du änderst, als CSS-Variablen am Wrapper .wpcf7, direkt nach dem Stylesheet."
+
+#: includes/class-jgor-flcf7-admin.php:543
+msgid "Use the text of a label in the form template"
+msgstr "Text einer Beschriftung im Formular-Template verwenden"
+
+#: includes/class-jgor-flcf7-admin.php:544
+msgid "The <label> that encloses the field, as in the default template, or a <label for=\"...\"> that points at the id of the field."
+msgstr "Das <label>, das das Feld umschließt, wie im Standard-Template, oder ein <label for=\"...\">, das auf die ID des Felds verweist."
+
+#: includes/class-jgor-flcf7-admin.php:551
+msgid "Use the placeholder of the field"
+msgstr "Platzhalter des Felds verwenden"
+
+#: includes/class-jgor-flcf7-admin.php:552
+msgid "The placeholder option of the form-tag becomes the label text; the placeholder itself is replaced by a single space."
+msgstr "Die Option placeholder des Formular-Tags wird zum Text der Beschriftung; der Platzhalter selbst wird durch ein einzelnes Leerzeichen ersetzt."
+
+#: includes/class-jgor-flcf7-admin.php:559
+msgid "Use loose text in front of the field"
+msgstr "Losen Text vor dem Feld verwenden"
+
+#: includes/class-jgor-flcf7-admin.php:560
+msgid "For templates without a label and without a placeholder, such as the default template of Contact Form 7 before version 5.4: the text right in front of the field, or the paragraph just before it, becomes the label text. A heuristic, off by default; check the result and add the option jgor_nofloat to fields that should keep their text."
+msgstr "Für Templates ohne Beschriftung und ohne Platzhalter, etwa das Standard-Template von Contact Form 7 vor Version 5.4: Der Text direkt vor dem Feld oder der Absatz unmittelbar davor wird zum Text der Beschriftung. Das ist eine Heuristik und standardmäßig ausgeschaltet; prüfe das Ergebnis und ergänze bei Feldern, die ihren Text behalten sollen, die Option jgor_nofloat."
+
+#: includes/class-jgor-flcf7-admin.php:579
+msgid "Load the stylesheet of the plugin"
+msgstr "Stylesheet des Plugins laden"
+
+#: includes/class-jgor-flcf7-admin.php:580
+msgid "Untick when your theme styles the classes jgor-flcf7-* itself; the design values below are then not printed either. The stylesheet follows the loading policy of Contact Form 7."
+msgstr "Entferne das Häkchen, wenn dein Theme die Klassen jgor-flcf7-* selbst gestaltet; dann werden auch die Designwerte unten nicht ausgegeben. Das Stylesheet folgt der Ladeweise von Contact Form 7."
+
+#: includes/class-jgor-flcf7-admin.php:584
+msgid "Only on pages with a form"
+msgstr "Nur auf Seiten mit einem Formular"
+
+#: includes/class-jgor-flcf7-admin.php:585
+msgid "Contact Form 7 loads its stylesheet on every page, and so does this plugin by default. Tick to load it only on single posts and pages whose content holds the Contact Form 7 block or shortcode. A form rendered elsewhere, for example in a widget, a template part or an archive, still gets the stylesheet, but late in the footer, so it may show unstyled for a moment."
+msgstr "Contact Form 7 lädt sein Stylesheet auf jeder Seite, und dieses Plugin standardmäßig ebenso. Setze das Häkchen, um es nur auf Einzelbeiträgen und Seiten zu laden, deren Inhalt den Block oder den Shortcode von Contact Form 7 enthält. Ein Formular an anderer Stelle, z. B. in einem Widget, einem Template-Teil oder einem Archiv, erhält das Stylesheet trotzdem, aber spät im Footer der Seite, sodass es kurz ungestaltet erscheinen kann."
+
+#: includes/class-jgor-flcf7-admin.php:592
+msgid "Append an asterisk to the label of required fields"
+msgstr "Sternchen an die Beschriftung von Pflichtfeldern anhängen"
+
+#: includes/class-jgor-flcf7-admin.php:593
+msgid "Shown through CSS behind the label of fields with aria-required=\"true\"."
+msgstr "Wird per CSS hinter der Beschriftung von Feldern mit aria-required=\"true\" angezeigt."
+
+#: includes/class-jgor-flcf7-admin.php:600
+msgid "Shown on the submit button, in the error colour, while the form has validation errors; the label of each invalid field floats up and the message appears inside the field. Leave empty to change only the colour of the button."
+msgstr "Wird auf dem Senden-Button in der Fehlerfarbe angezeigt, solange das Formular Validierungsfehler hat; die Beschriftung jedes ungültigen Felds rückt nach oben, und die Meldung erscheint im Feld. Leer lassen, um nur die Farbe des Buttons zu ändern."
+
+#: includes/class-jgor-flcf7-admin.php:605
+msgid "Pick a colour or leave the field empty to keep the default shown as \"Default\" in the picker. The Filled variant uses a light grey, rgba(0, 0, 0, 0.06), as its default background."
+msgstr "Wähle eine Farbe oder lass das Feld leer, um den Standard zu behalten, den der Farbwähler als „Standard“ anzeigt. Die Variante „Gefüllt“ nutzt ein helles Grau, rgba(0, 0, 0, 0.06), als Standardhintergrund."
+
+#: includes/class-jgor-flcf7-admin.php:609
+#: assets/js/block-editor.js:167
+msgid "A number with px, em, rem or %, for example 0.9em. The font size of the field also scales the label and the padding; 1em keeps the size of the surrounding text."
+msgstr "Eine Zahl mit px, em, rem oder %, z. B. 0.9em. Die Schriftgröße des Felds skaliert auch die Beschriftung und den Innenabstand; 1em behält die Größe des umgebenden Texts bei."
+
+#: includes/class-jgor-flcf7-admin.php:613
+#: assets/js/block-editor.js:173
+msgid "Scale of the floated label between 0.5 and 1; duration of the transitions with s or ms."
+msgstr "Skalierung der angehobenen Beschriftung zwischen 0.5 und 1; Dauer der Übergänge mit s oder ms."
+
+#: includes/class-jgor-flcf7-admin.php:617
+msgid "Used by the focus effect chosen under Appearance: the colour of the glow and of the running light, the size of the glow, the width of the running light, and the duration of one pulse or one round with s or ms."
+msgstr "Für den unter „Darstellung“ gewählten Fokuseffekt: die Farbe des Leuchtens und des Lauflichts, die Größe des Leuchtens, die Breite des Lauflichts und die Dauer eines Pulses oder einer Runde mit s oder ms."
+
+#: includes/class-jgor-flcf7-admin.php:694
+msgid "Untick every type to switch floating labels off without losing the other settings."
+msgstr "Entferne alle Häkchen, um Floating Labels abzuschalten, ohne die übrigen Einstellungen zu verlieren."
+
+#: includes/class-jgor-flcf7-admin.php:711
+#: includes/class-jgor-flcf7-form-panel.php:192
+#: assets/js/block-editor.js:218
+msgid "Outlined"
+msgstr "Umrandet"
+
+#: includes/class-jgor-flcf7-admin.php:712
+msgid "Border all round; the label floats onto the border line."
+msgstr "Rand ringsum; die Beschriftung rückt auf die Randlinie."
+
+#: includes/class-jgor-flcf7-admin.php:715
+#: includes/class-jgor-flcf7-form-panel.php:193
+#: assets/js/block-editor.js:219
+msgid "Filled"
+msgstr "Gefüllt"
+
+#: includes/class-jgor-flcf7-admin.php:716
+msgid "Tinted box with a bottom line; the label floats inside the box."
+msgstr "Getönte Fläche mit einer Linie unten; die Beschriftung rückt innerhalb der Fläche nach oben."
+
+#: includes/class-jgor-flcf7-admin.php:719
+#: includes/class-jgor-flcf7-form-panel.php:194
+#: assets/js/block-editor.js:220
+msgid "Minimal"
+msgstr "Minimal"
+
+#: includes/class-jgor-flcf7-admin.php:720
+msgid "No colours, borders or backgrounds; your theme styles the field, the label floats above it."
+msgstr "Keine Farben, Ränder oder Hintergründe; dein Theme gestaltet das Feld, die Beschriftung rückt darüber."
+
+#: includes/class-jgor-flcf7-admin.php:739
+#: includes/class-jgor-flcf7-form-panel.php:202
+#: assets/js/block-editor.js:228
+msgid "None"
+msgstr "Keiner"
+
+#: includes/class-jgor-flcf7-admin.php:740
+msgid "The border changes colour only."
+msgstr "Nur der Rand ändert die Farbe."
+
+#: includes/class-jgor-flcf7-admin.php:743
+#: includes/class-jgor-flcf7-form-panel.php:203
+#: assets/js/block-editor.js:229
+msgid "Glow"
+msgstr "Leuchten"
+
+#: includes/class-jgor-flcf7-admin.php:744
+msgid "A soft glow around the focused field."
+msgstr "Ein weiches Leuchten um das fokussierte Feld."
+
+#: includes/class-jgor-flcf7-admin.php:747
+#: includes/class-jgor-flcf7-form-panel.php:204
+#: assets/js/block-editor.js:230
+msgid "Pulsing glow"
+msgstr "Pulsierendes Leuchten"
+
+#: includes/class-jgor-flcf7-admin.php:748
+msgid "The glow swells and fades while the field has focus."
+msgstr "Das Leuchten schwillt an und ab, solange das Feld den Fokus hat."
+
+#: includes/class-jgor-flcf7-admin.php:751
+#: includes/class-jgor-flcf7-form-panel.php:205
+#: assets/js/block-editor.js:231
+msgid "Running light"
+msgstr "Lauflicht"
+
+#: includes/class-jgor-flcf7-admin.php:752
+msgid "A light runs around the border of the focused field."
+msgstr "Ein Licht läuft um den Rand des fokussierten Felds."
+
+#: includes/class-jgor-flcf7-admin.php:755
+msgid "Pure CSS, shown while a field has focus. Colour, size, width and duration are set under Design. Visitors who prefer reduced motion see the glow and the running light without movement."
+msgstr "Reines CSS, sichtbar, solange ein Feld den Fokus hat. Farbe, Größe, Breite und Dauer werden unter „Design“ festgelegt. Besucher, die reduzierte Bewegung bevorzugen, sehen das Leuchten und das Lauflicht ohne Bewegung."
+
+#: includes/class-jgor-flcf7-admin.php:858
+msgid "CSS custom properties in effect"
+msgstr "Wirksame CSS-Variablen"
+
+#: includes/class-jgor-flcf7-admin.php:860
+msgid "The values in effect as CSS custom properties, for a child theme or Appearance > Customize > Additional CSS. To style one form only, replace .wpcf7 with the id of its wrapper, for example [id^=\"wpcf7-f123-\"], or with a class you add through the html_class attribute."
+msgstr "Die wirksamen Werte als CSS-Variablen, für ein Child-Theme oder für Design > Customizer > Zusätzliches CSS. Um nur ein Formular zu gestalten, ersetze .wpcf7 durch die ID seines Wrappers, z. B. [id^=\"wpcf7-f123-\"], oder durch eine Klasse, die du über das Attribut html_class ergänzt."
+
+#: includes/class-jgor-flcf7-admin.php:875
+msgid "Fixed in code through the filter jgor_flcf7_settings; the value shown is the one in effect."
+msgstr "Im Code über den Filter jgor_flcf7_settings festgelegt; angezeigt wird der wirksame Wert."
+
+#: includes/class-jgor-flcf7-admin.php:885
+msgid "The settings above apply to every form. Override them per form, per placement or per field; later layers win."
+msgstr "Die Einstellungen oben gelten für jedes Formular. Überschreibe sie je Formular, je Einbindung oder je Feld; die spätere Ebene hat Vorrang."
+
+#: includes/class-jgor-flcf7-admin.php:899
+msgid "For developers"
+msgstr "Für Entwickler"
+
+#: includes/class-jgor-flcf7-admin.php:900
+msgid "Filters: jgor_flcf7_settings (fix settings in code), jgor_flcf7_form_settings (per rendering), jgor_flcf7_enabled (per form), jgor_flcf7_label_text (per field), jgor_flcf7_field_types (selectable types)."
+msgstr "Filter: jgor_flcf7_settings (Einstellungen im Code festlegen), jgor_flcf7_form_settings (je Ausgabe), jgor_flcf7_enabled (je Formular), jgor_flcf7_label_text (je Feld), jgor_flcf7_field_types (wählbare Typen)."
+
+#: includes/class-jgor-flcf7-admin.php:952
+msgid "Label"
+msgstr "Beschriftung"
+
+#: includes/class-jgor-flcf7-admin.php:953
+msgid "Label of the focused field"
+msgstr "Beschriftung des fokussierten Felds"
+
+#: includes/class-jgor-flcf7-admin.php:954
+msgid "Label of an invalid field"
+msgstr "Beschriftung eines ungültigen Felds"
+
+#: includes/class-jgor-flcf7-admin.php:955
+msgid "Border"
+msgstr "Rand"
+
+#: includes/class-jgor-flcf7-admin.php:956
+msgid "Border of the focused field"
+msgstr "Rand des fokussierten Felds"
+
+#: includes/class-jgor-flcf7-admin.php:957
+msgid "Border of an invalid field"
+msgstr "Rand eines ungültigen Felds"
+
+#: includes/class-jgor-flcf7-admin.php:958
+msgid "Field background (Outlined)"
+msgstr "Feldhintergrund (Umrandet)"
+
+#: includes/class-jgor-flcf7-admin.php:959
+msgid "Field background (Filled)"
+msgstr "Feldhintergrund (Gefüllt)"
+
+#: includes/class-jgor-flcf7-admin.php:961
+msgid "Text of the submit button on errors"
+msgstr "Text des Senden-Buttons bei Fehlern"
+
+#: includes/class-jgor-flcf7-admin.php:962
+msgid "Font size of the field"
+msgstr "Schriftgröße des Felds"
+
+#: includes/class-jgor-flcf7-admin.php:963
+msgid "Font size of the label at rest"
+msgstr "Schriftgröße der ruhenden Beschriftung"
+
+#: includes/class-jgor-flcf7-admin.php:964
+msgid "Horizontal padding"
+msgstr "Horizontaler Innenabstand"
+
+#: includes/class-jgor-flcf7-admin.php:965
+msgid "Vertical padding"
+msgstr "Vertikaler Innenabstand"
+
+#: includes/class-jgor-flcf7-admin.php:966
+msgid "Border width"
+msgstr "Randbreite"
+
+#: includes/class-jgor-flcf7-admin.php:967
+msgid "Corner radius"
+msgstr "Eckenradius"
+
+#: includes/class-jgor-flcf7-admin.php:968
+msgid "Scale of the floated label"
+msgstr "Skalierung der angehobenen Beschriftung"
+
+#: includes/class-jgor-flcf7-admin.php:969
+msgid "Transition duration"
+msgstr "Dauer des Übergangs"
+
+#: includes/class-jgor-flcf7-admin.php:970
+msgid "Colour of the focus effect"
+msgstr "Farbe des Fokuseffekts"
+
+#: includes/class-jgor-flcf7-admin.php:971
+msgid "Size of the glow"
+msgstr "Größe des Leuchtens"
+
+#: includes/class-jgor-flcf7-admin.php:972
+msgid "Width of the running light"
+msgstr "Breite des Lauflichts"
+
+#: includes/class-jgor-flcf7-admin.php:973
+msgid "Duration of one pulse or round"
+msgstr "Dauer eines Pulses oder einer Runde"
+
+#: includes/class-jgor-flcf7-admin.php:990
+msgid "Text"
+msgstr "Text"
+
+#: includes/class-jgor-flcf7-admin.php:991
+msgid "Email"
+msgstr "E-Mail"
+
+#: includes/class-jgor-flcf7-admin.php:992
+msgid "URL"
+msgstr "URL"
+
+#: includes/class-jgor-flcf7-admin.php:993
+msgid "Telephone"
+msgstr "Telefon"
+
+#: includes/class-jgor-flcf7-admin.php:994
+msgid "Number"
+msgstr "Zahl"
+
+#: includes/class-jgor-flcf7-admin.php:995
+msgid "Date"
+msgstr "Datum"
+
+#: includes/class-jgor-flcf7-admin.php:996
+msgid "Text area"
+msgstr "Textbereich"
+
+#: includes/class-jgor-flcf7-admin.php:997
+msgid "Select"
+msgstr "Dropdown-Menü"
+
+#. translators: %d: number of floating-label settings set for this form
+#, php-format
+#: includes/class-jgor-flcf7-form-panel.php:139
+msgid "Floating labels (%d)"
+msgstr "Floating Labels (%d)"
+
+#: includes/class-jgor-flcf7-form-panel.php:140
+#: includes/class-jgor-flcf7-form-panel.php:161
+#: includes/class-jgor-flcf7-form-panel.php:179
+#: assets/js/block-editor.js:196
+#: assets/js/block-editor.js:970
+msgid "Floating labels"
+msgstr "Floating Labels"
+
+#. translators: %s: link "Floating Labels" to the settings screen
+#, php-format
+#: includes/class-jgor-flcf7-form-panel.php:169
+msgid "These choices apply to this form only and override the defaults of Contact > %s. They are saved as lines in the tab \"Additional Settings\", where you can edit them as well; a placement in the block editor overrides them in turn."
+msgstr "Diese Auswahl gilt nur für dieses Formular und überschreibt die Standardwerte unter Formulare > %s. Die Auswahl wird als Zeilen im Tab „Zusätzliche Einstellungen“ gespeichert, wo du sie ebenfalls bearbeiten kannst; eine Einbindung im Block-Editor überschreibt sie wiederum."
+
+#: includes/class-jgor-flcf7-form-panel.php:181
+#: includes/class-jgor-flcf7-form-panel.php:214
+#: assets/js/block-editor.js:200
+msgid "Off"
+msgstr "Aus"
+
+#: includes/class-jgor-flcf7-form-panel.php:182
+msgid "Placeholder only"
+msgstr "Nur Platzhalter"
+
+#: includes/class-jgor-flcf7-form-panel.php:183
+msgid "Label only"
+msgstr "Nur Beschriftung"
+
+#: includes/class-jgor-flcf7-form-panel.php:184
+#: assets/js/block-editor.js:210
+msgid "Text before the field only"
+msgstr "Nur Text vor dem Feld"
+
+#: includes/class-jgor-flcf7-form-panel.php:211
+msgid "Marker for required fields"
+msgstr "Markierung für Pflichtfelder"
+
+#: includes/class-jgor-flcf7-form-panel.php:213
+#: assets/js/block-editor.js:199
+msgid "On"
+msgstr "An"
+
+#: includes/class-jgor-flcf7-form-panel.php:222
+msgid "Limit the field types for this form"
+msgstr "Feldtypen für dieses Formular einschränken"
+
+#: includes/class-jgor-flcf7-form-panel.php:236
+msgid "Without the limit, the field types ticked on the settings screen apply. The lines this tab writes: jgor_floating_labels, jgor_floating_labels_style, jgor_floating_labels_effect, jgor_floating_labels_marker, jgor_floating_labels_types."
+msgstr "Ohne Einschränkung gelten die auf der Einstellungsseite angehakten Feldtypen. Die Zeilen, die dieser Tab schreibt: jgor_floating_labels, jgor_floating_labels_style, jgor_floating_labels_effect, jgor_floating_labels_marker, jgor_floating_labels_types."
+
+#: includes/class-jgor-flcf7-form-panel.php:337
+msgid "Default (settings page)"
+msgstr "Standard (Einstellungsseite)"
+
+#: includes/class-jgor-flcf7-markup.php:276
+msgid "Please check the highlighted fields"
+msgstr "Bitte prüfe die markierten Felder"
+
+#: includes/class-jgor-flcf7-plugin.php:149
+msgid "Floating Labels for CF7 requires the plugin Contact Form 7. Install and activate Contact Form 7 to use floating labels."
+msgstr "Floating Labels for CF7 erfordert das Plugin Contact Form 7. Installiere und aktiviere Contact Form 7, um Floating Labels zu nutzen."
+
+#: includes/class-jgor-flcf7-plugin.php:150
+msgid "Floating Labels for CF7 requires the PHP extension DOM (ext-dom), which is missing on this server. Forms are rendered without floating labels."
+msgstr "Floating Labels for CF7 erfordert die PHP-Erweiterung DOM (ext-dom), die auf diesem Server fehlt. Formulare werden ohne Floating Labels ausgegeben."
+
+#: includes/class-jgor-flcf7-plugin.php:179
+msgid "Settings of Floating Labels for CF7."
+msgstr "Einstellungen von Floating Labels for CF7."
+
+#: includes/class-jgor-flcf7-samples.php:181
+msgid "Testpage Floating Labels for CF7"
+msgstr "Testseite Floating Labels for CF7"
+
+#: includes/class-jgor-flcf7-samples.php:251
+msgid "Sorry, you are not allowed to do this."
+msgstr "Du bist leider nicht berechtigt, diese Aktion durchzuführen."
+
+#: includes/class-jgor-flcf7-samples.php:263
+msgid "Unknown action."
+msgstr "Diese Aktion ist unbekannt."
+
+#: includes/class-jgor-flcf7-samples.php:291
+msgid "Sorry, you are not allowed to create contact forms and pages."
+msgstr "Du bist leider nicht berechtigt, Kontaktformulare und Seiten zu erstellen."
+
+#: includes/class-jgor-flcf7-samples.php:298
+msgid "Sorry, you are not allowed to delete contact forms and pages."
+msgstr "Du bist leider nicht berechtigt, Kontaktformulare und Seiten zu löschen."
+
+#: includes/class-jgor-flcf7-samples.php:320
+msgid "Sample page"
+msgstr "Beispielseite"
+
+#: includes/class-jgor-flcf7-samples.php:321
+msgid "A private page \"Testpage Floating Labels for CF7\" with forms that show the options: the default form of Contact Form 7, placeholders, an old template, the variants and focus effects, the limits of the rebuild, date and select fields, a form switched off, and two placements with settings of their own. The forms are named \"FL Test ... - may be deleted\" and send no mail. Only logged-in users who may read private pages see the page."
+msgstr "Eine private Seite „Testseite Floating Labels for CF7“ mit Formularen, die die Optionen zeigen: das Standardformular von Contact Form 7, Platzhalter, ein altes Template, die Varianten und Fokuseffekte, die Grenzen des Umbaus, Datumsfelder und Dropdown-Menüs, ein abgeschaltetes Formular und zwei Einbindungen mit eigenen Einstellungen. Die Formulare heißen „FL Test ... - may be deleted“ und senden keine E-Mails. Nur angemeldete Benutzer, die private Seiten lesen dürfen, sehen die Seite."
+
+#: includes/class-jgor-flcf7-samples.php:323
+msgid "Contact Form 7 is not active."
+msgstr "Contact Form 7 ist nicht aktiv."
+
+#: includes/class-jgor-flcf7-samples.php:330
+msgid "The sample page exists."
+msgstr "Die Beispielseite ist vorhanden."
+
+#: includes/class-jgor-flcf7-samples.php:331
+msgid "View page"
+msgstr "Seite anzeigen"
+
+#: includes/class-jgor-flcf7-samples.php:333
+msgid "Edit page"
+msgstr "Seite bearbeiten"
+
+#: includes/class-jgor-flcf7-samples.php:336
+msgid "Remove sample page and forms"
+msgstr "Beispielseite und Formulare entfernen"
+
+#: includes/class-jgor-flcf7-samples.php:338
+msgid "The sample page does not exist yet."
+msgstr "Die Beispielseite ist noch nicht vorhanden."
+
+#: includes/class-jgor-flcf7-samples.php:340
+msgid "Create sample page and forms"
+msgstr "Beispielseite und Formulare erstellen"
+
+#: includes/class-jgor-flcf7-samples.php:365
+msgid "Create a private sample page with forms that show the options? You can remove it again at any time under Contact > Floating Labels."
+msgstr "Eine private Beispielseite mit Formularen erstellen, die die Optionen zeigen? Du kannst sie jederzeit unter Formulare > Floating Labels wieder entfernen."
+
+#: includes/class-jgor-flcf7-samples.php:366
+msgid "Create sample page"
+msgstr "Beispielseite erstellen"
+
+#: includes/class-jgor-flcf7-samples.php:367
+msgid "Not now"
+msgstr "Jetzt nicht"
+
+#: includes/class-jgor-flcf7-samples.php:534
+msgid "Default template"
+msgstr "Standard-Template"
+
+#: includes/class-jgor-flcf7-samples.php:535
+msgid "The form Contact Form 7 creates by default: the labels of the template become floating labels (label mode). Variant and focus effect follow the settings screen."
+msgstr "Das Formular, das Contact Form 7 standardmäßig erstellt: Die Beschriftungen des Templates werden zu Floating Labels (Modus „Beschriftung“). Variante und Fokuseffekt folgen der Einstellungsseite."
+
+#: includes/class-jgor-flcf7-samples.php:542
+msgid "Fields with a placeholder option only: the placeholder becomes the floating label (placeholder mode)."
+msgstr "Felder nur mit der Option placeholder: Der Platzhalter wird zum Floating Label (Modus „Platzhalter“)."
+
+#: includes/class-jgor-flcf7-samples.php:548
+msgid "Old template: text before the field"
+msgstr "Altes Template: Text vor dem Feld"
+
+#: includes/class-jgor-flcf7-samples.php:549
+msgid "A form as Contact Form 7 created it before version 5.4, with loose text in front of the fields instead of labels or placeholders. The additional setting \"jgor_floating_labels: text\" switches text mode on for this form."
+msgstr "Ein Formular, wie Contact Form 7 es vor Version 5.4 erstellt hat, mit losem Text vor den Feldern statt Beschriftungen oder Platzhaltern. Die zusätzliche Einstellung „jgor_floating_labels: text“ schaltet für dieses Formular den Modus „Text“ ein."
+
+#: includes/class-jgor-flcf7-samples.php:555
+msgid "Filled variant with glow"
+msgstr "Variante „Gefüllt“ mit Leuchten"
+
+#: includes/class-jgor-flcf7-samples.php:556
+msgid "The default template with \"jgor_floating_labels_style: filled\" and \"jgor_floating_labels_effect: glow\" in its additional settings."
+msgstr "Das Standard-Template mit „jgor_floating_labels_style: filled“ und „jgor_floating_labels_effect: glow“ in den zusätzlichen Einstellungen."
+
+#: includes/class-jgor-flcf7-samples.php:562
+msgid "Minimal variant with running light"
+msgstr "Variante „Minimal“ mit Lauflicht"
+
+#: includes/class-jgor-flcf7-samples.php:563
+msgid "The placeholder form with \"jgor_floating_labels_style: minimal\", \"jgor_floating_labels_effect: sweep\" and \"jgor_floating_labels_marker: off\": your theme styles the fields, a light runs around the focused field, and required fields get no asterisk."
+msgstr "Das Platzhalter-Formular mit „jgor_floating_labels_style: minimal“, „jgor_floating_labels_effect: sweep“ und „jgor_floating_labels_marker: off“: Dein Theme gestaltet die Felder, ein Licht läuft um das fokussierte Feld, und Pflichtfelder erhalten kein Sternchen."
+
+#: includes/class-jgor-flcf7-samples.php:569
+msgid "Mixed form with pulsing glow"
+msgstr "Gemischtes Formular mit pulsierendem Leuchten"
+
+#: includes/class-jgor-flcf7-samples.php:570
+msgid "A linked label, a field with the option jgor_nofloat, inline markup inside a label, telephone and number fields, a select without label (left as it is), and checkboxes and a file upload that keep their original markup; \"jgor_floating_labels_effect: pulse\" in the additional settings."
+msgstr "Eine verknüpfte Beschriftung, ein Feld mit der Option jgor_nofloat, Inline-Markup in einer Beschriftung, Telefon- und Zahlenfelder, ein Dropdown-Menü ohne Beschriftung (bleibt unverändert) sowie Checkboxen und ein Datei-Upload, die ihr ursprüngliches Markup behalten; „jgor_floating_labels_effect: pulse“ in den zusätzlichen Einstellungen."
+
+#: includes/class-jgor-flcf7-samples.php:576
+msgid "Date and select fields"
+msgstr "Datumsfelder und Dropdown-Menüs"
+
+#: includes/class-jgor-flcf7-samples.php:577
+msgid "A date field, whose label stays floated because browsers show a format mask in the empty field; a select with a blank option (\"include_blank\"), whose label rests in the field until a choice is made; a required select whose first option serves as its label (\"first_as_label\"); and a select without a blank option, which always holds a value, so its label stays floated."
+msgstr "Ein Datumsfeld, dessen Beschriftung oben bleibt, weil Browser im leeren Feld eine Formatmaske zeigen; ein Dropdown-Menü mit leerer Option („include_blank“), dessen Beschriftung im Feld ruht, bis eine Auswahl getroffen ist; ein Dropdown-Menü als Pflichtfeld, dessen erste Option als Beschriftung dient („first_as_label“); und ein Dropdown-Menü ohne leere Option, das immer einen Wert enthält, sodass seine Beschriftung oben bleibt."
+
+#: includes/class-jgor-flcf7-samples.php:583
+msgid "Switched off"
+msgstr "Abgeschaltet"
+
+#: includes/class-jgor-flcf7-samples.php:584
+msgid "The placeholder form with \"jgor_floating_labels: off\": rendered exactly as Contact Form 7 renders it."
+msgstr "Das Platzhalter-Formular mit „jgor_floating_labels: off“: genau so ausgegeben, wie Contact Form 7 es ausgibt."
+
+#: includes/class-jgor-flcf7-samples.php:597
+msgid "This page was created by Floating Labels for CF7 to show its options. It is private. You can remove it together with the forms \"FL Test ... - may be deleted\" at any time under Contact > Floating Labels."
+msgstr "Diese Seite wurde von Floating Labels for CF7 erstellt, um die Optionen des Plugins zu zeigen. Die Seite ist privat. Du kannst sie samt den Formularen „FL Test ... - may be deleted“ jederzeit unter Formulare > Floating Labels entfernen."
+
+#: includes/class-jgor-flcf7-samples.php:610
+msgid "Template of this form, as Contact Form 7 created it before version 5.4:"
+msgstr "Template dieses Formulars, wie Contact Form 7 es vor Version 5.4 erstellt hat:"
+
+#: includes/class-jgor-flcf7-samples.php:612
+msgid "The same field as Contact Form 7 writes it today (label mode):"
+msgstr "Dasselbe Feld, wie Contact Form 7 es heute schreibt (Modus „Beschriftung“):"
+
+#: includes/class-jgor-flcf7-samples.php:620
+msgid "Per placement: block settings"
+msgstr "Je Einbindung: Block-Einstellungen"
+
+#: includes/class-jgor-flcf7-samples.php:621
+msgid "The default form once more, with the panel \"Floating labels\" of the block set to Filled and Glow and with a border colour and font size from the design panels. Both are stored with this block only; select it to see the panels in the sidebar."
+msgstr "Noch einmal das Standardformular, im Bedienfeld „Floating Labels“ des Blocks auf „Gefüllt“ und „Leuchten“ gestellt und mit einer Randfarbe und Schriftgröße aus den Design-Bedienfeldern. Beides ist nur mit diesem Block gespeichert; wähle ihn aus, um die Bedienfelder in der Seitenleiste zu sehen."
+
+#: includes/class-jgor-flcf7-samples.php:624
+msgid "Per placement: shortcode attributes"
+msgstr "Je Einbindung: Shortcode-Attribute"
+
+#: includes/class-jgor-flcf7-samples.php:625
+msgid "The same form in a Shortcode block, with the attributes html_class and jgor_flcf7_design written by hand."
+msgstr "Dasselbe Formular in einem Shortcode-Block, mit den von Hand geschriebenen Attributen html_class und jgor_flcf7_design."
+
+#: assets/js/block-editor.js:160
+msgid "Floating labels: colours"
+msgstr "Floating Labels: Farben"
+
+#: assets/js/block-editor.js:162
+msgid "Reset colours"
+msgstr "Farben zurücksetzen"
+
+#: assets/js/block-editor.js:166
+msgid "Floating labels: sizes"
+msgstr "Floating Labels: Größen"
+
+#: assets/js/block-editor.js:168
+msgid "Reset sizes"
+msgstr "Größen zurücksetzen"
+
+#: assets/js/block-editor.js:172
+msgid "Floating labels: animation"
+msgstr "Floating Labels: Animation"
+
+#: assets/js/block-editor.js:174
+msgid "Reset animation"
+msgstr "Animation zurücksetzen"
+
+#: assets/js/block-editor.js:178
+msgid "Floating labels: focus effect"
+msgstr "Floating Labels: Fokuseffekt"
+
+#: assets/js/block-editor.js:179
+msgid "Colour of the glow and of the running light; size of the glow and width of the running light with px, em, rem or %; duration of one pulse or one round with s or ms. The effect itself is chosen in the panel \"Floating labels\"."
+msgstr "Farbe des Leuchtens und des Lauflichts; Größe des Leuchtens und Breite des Lauflichts mit px, em, rem oder %; Dauer eines Pulses oder einer Runde mit s oder ms. Der Effekt selbst wird im Bedienfeld „Floating Labels“ gewählt."
+
+#: assets/js/block-editor.js:180
+msgid "Reset focus effect"
+msgstr "Fokuseffekt zurücksetzen"
+
+#: assets/js/block-editor.js:198
+#: assets/js/block-editor.js:207
+#: assets/js/block-editor.js:217
+#: assets/js/block-editor.js:227
+#: assets/js/block-editor.js:238
+msgid "Default"
+msgstr "Standard"
+
+#: assets/js/block-editor.js:205
+msgid "Label source"
+msgstr "Quelle der Beschriftung"
+
+#: assets/js/block-editor.js:208
+msgid "Form template labels only"
+msgstr "Nur Beschriftungen im Formular-Template"
+
+#: assets/js/block-editor.js:209
+msgid "Placeholders only"
+msgstr "Nur Platzhalter"
+
+#: assets/js/block-editor.js:239
+msgid "Asterisk on"
+msgstr "Sternchen an"
+
+#: assets/js/block-editor.js:240
+msgid "Asterisk off"
+msgstr "Sternchen aus"
+
+#: assets/js/block-editor.js:520
+msgctxt "colour palette group"
+msgid "Theme"
+msgstr "Theme"
+
+#: assets/js/block-editor.js:524
+msgctxt "colour palette group"
+msgid "Default"
+msgstr "Standard"
+
+#: assets/js/block-editor.js:528
+msgctxt "colour palette group"
+msgid "Custom"
+msgstr "Individuell"
+
+#: assets/js/block-editor.js:689
+msgid "\"Default\" keeps the settings of the site and of the form. The choices are stored as classes in the \"Class\" field of the panel \"Form attributes\"."
+msgstr "„Standard“ behält die Einstellungen der Website und des Formulars bei. Die Auswahl wird als Klassen im Feld „Klasse“ des Bedienfelds „Formular-Attribute“ gespeichert."
+
+#: assets/js/block-editor.js:701
+msgid "Empty keeps the values of the settings screen. The values are stored with the block and apply to this placement only."
+msgstr "Ein leeres Feld behält die Werte der Einstellungsseite bei. Die Werte werden mit dem Block gespeichert und gelten nur für diese Einbindung."
+
+#: assets/js/block-editor.js:720
+msgid "\"Default\" keeps the settings of the site and of the form. The choices are stored in the html_class attribute of the shortcode."
+msgstr "„Standard“ behält die Einstellungen der Website und des Formulars bei. Die Auswahl wird im Attribut html_class des Shortcodes gespeichert."
+
+#: assets/js/block-editor.js:727
+msgid "Empty keeps the values of the settings screen. The values are stored in the jgor_flcf7_design attribute of the shortcode and apply to this placement only."
+msgstr "Ein leeres Feld behält die Werte der Einstellungsseite bei. Die Werte werden im Attribut jgor_flcf7_design des Shortcodes gespeichert und gelten nur für diese Einbindung."
+
+#: assets/js/block-editor.js:880
+msgid "This value does not have the expected format and is ignored."
+msgstr "Dieser Wert hat nicht das erwartete Format und wird ignoriert."
+
+#: assets/js/block-editor.js:963
+msgid "Modify the floating label settings in your Contact Form 7 forms."
+msgstr "Passe die Einstellungen der Floating Labels in deinen Formularen von Contact Form 7 an."
+
+#: assets/js/block-editor.js:967
+msgid "Reset this placement"
+msgstr "Diese Einbindung zurücksetzen"
