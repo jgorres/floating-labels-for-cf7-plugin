@@ -257,3 +257,12 @@ msgstr "Der Tab „Floating Labels“ im Formular-Editor von Contact Form 7: Aus
 
 msgid "Initial release."
 msgstr "Erste Veröffentlichung."
+
+msgid "Adds a friendly, dismissible request for a review on WordPress.org, shown to administrators on the dashboard, the plugin list and the plugin's settings screen once the plugin has been active for 14 days and Contact Form 7 is active. Each administrator decides separately: rate, remind later or never show again. No data is sent."
+msgstr "Neu: ein freundlicher, ausblendbarer Hinweis mit der Bitte um eine Rezension auf WordPress.org. Er erscheint für Administratoren im Dashboard, in der Plugin-Liste und auf der Einstellungsseite des Plugins, sobald das Plugin 14 Tage aktiv war und Contact Form 7 aktiv ist. Jeder Administrator entscheidet für sich: bewerten, später erinnern oder nicht mehr anzeigen. Es werden keine Daten gesendet."
+
+msgid "Settings screen: the intro below the heading now lists as two separate points where the defaults can be overridden, per form in the form editor and per placement in the panels \"Floating labels\" of the block editor."
+msgstr "Einstellungsseite: Die Einleitung unter der Überschrift nennt jetzt in zwei getrennten Punkten, wo sich die Standardwerte überschreiben lassen: je Formular im Formular-Editor und je Einbindung in den Bedienfeldern „Floating Labels“ des Block-Editors."
+
+msgid "Adds a dismissible review request for administrators; no functional changes."
+msgstr "Neu: ein ausblendbarer Hinweis mit der Bitte um eine Rezension für Administratoren; keine funktionalen Änderungen."

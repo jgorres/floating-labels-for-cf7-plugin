@@ -252,10 +252,6 @@ msgstr "Du bist leider nicht berechtigt, auf diese Seite zuzugreifen."
 msgid "Settings saved."
 msgstr "Die Einstellungen wurden gespeichert."
 
-#: includes/class-jgor-flcf7-admin.php:457
-msgid "These are the defaults for every Contact Form 7 form on this site. Override them per form in the tab \"Floating labels\" of the form editor (or in its \"Additional Settings\" tab), or per placement in the block editor: select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels \"Floating labels\" in the block sidebar. The section \"Per form, per placement, per field\" at the end of this screen has the details."
-msgstr "Dies sind die Standardwerte für jedes Formular von Contact Form 7 auf dieser Website. Überschreibe sie je Formular im Tab „Floating Labels“ des Formular-Editors (oder in dessen Tab „Zusätzliche Einstellungen“) oder je Einbindung im Block-Editor: Wähle den Contact-Form-7-Block (oder einen Shortcode-Block mit dem Shortcode des Formulars) aus und öffne in der Block-Seitenleiste die Bedienfelder „Floating Labels“. Einzelheiten stehen im Abschnitt „Je Formular, je Einbindung, je Feld“ am Ende dieser Seite."
-
 #: includes/class-jgor-flcf7-admin.php:468
 msgid "Some settings are fixed in code through the filter jgor_flcf7_settings. They are shown disabled."
 msgstr "Einige Einstellungen sind im Code über den Filter jgor_flcf7_settings festgelegt und werden deaktiviert angezeigt."
@@ -922,3 +918,52 @@ msgstr "Passe die Einstellungen der Floating Labels in deinen Formularen von Con
 #: assets/js/block-editor.js:967
 msgid "Reset this placement"
 msgstr "Diese Einbindung zurücksetzen"
+
+#: includes/class-jgor-flcf7-admin.php:488
+msgid "These are the defaults for every Contact Form 7 form on this site. You can override them in two more places:"
+msgstr "Dies sind die Standardwerte für jedes Formular von Contact Form 7 auf dieser Website. Du kannst sie an zwei weiteren Stellen überschreiben:"
+
+#: includes/class-jgor-flcf7-admin.php:490
+msgid "Per form:"
+msgstr "Je Formular:"
+
+#: includes/class-jgor-flcf7-admin.php:490
+msgid "Open the tab \"Floating labels\" in the form editor of Contact Form 7 (or its \"Additional Settings\" tab)."
+msgstr "Öffne im Formular-Editor von Contact Form 7 den Tab „Floating Labels“ (oder dessen Tab „Zusätzliche Einstellungen“)."
+
+#: includes/class-jgor-flcf7-admin.php:491
+msgid "Per placement, in the block editor:"
+msgstr "Je Einbindung, im Block-Editor:"
+
+#: includes/class-jgor-flcf7-admin.php:491
+msgid "Select the Contact Form 7 block (or a Shortcode block with the shortcode of the form) and open the panels \"Floating labels\" in the block sidebar."
+msgstr "Wähle den Contact-Form-7-Block (oder einen Shortcode-Block mit dem Shortcode des Formulars) aus und öffne in der Block-Seitenleiste die Bedienfelder „Floating Labels“."
+
+#: includes/class-jgor-flcf7-admin.php:493
+msgid "The section \"Per form, per placement, per field\" at the end of this screen has the details."
+msgstr "Einzelheiten stehen im Abschnitt „Je Formular, je Einbindung, je Feld“ am Ende dieser Seite."
+
+#. translators: %s: plugin name
+#: includes/class-jgor-flcf7-review-notice.php:202
+msgid "You have been using %s for a while now. If it is useful to you, a short review on WordPress.org helps others find it. Thank you!"
+msgstr "Du verwendest %s nun schon eine Weile. Wenn dir das Plugin nützt, hilft eine kurze Rezension auf WordPress.org anderen, es zu finden. Vielen Dank!"
+
+#: includes/class-jgor-flcf7-review-notice.php:209
+msgid "Rate this plugin"
+msgstr "Dieses Plugin bewerten"
+
+#: includes/class-jgor-flcf7-review-notice.php:209
+msgid "(opens in a new tab)"
+msgstr "(öffnet in neuem Tab)"
+
+#: includes/class-jgor-flcf7-review-notice.php:211
+msgid "Remind me later"
+msgstr "Später erinnern"
+
+#: includes/class-jgor-flcf7-review-notice.php:213
+msgid "Don’t show again"
+msgstr "Nicht mehr anzeigen"
+
+#: includes/class-jgor-flcf7-review-notice.php:234
+msgid "You are not allowed to do this."
+msgstr "Du hast nicht die nötigen Rechte für diese Aktion."
