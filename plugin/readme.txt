@@ -2,7 +2,7 @@
 Contributors: jgorres
 Tags: contact form 7, floating labels, forms, labels, accessibility
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: contact-form-7
 Stable tag: 1.1.0
